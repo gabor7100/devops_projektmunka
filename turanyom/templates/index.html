@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<p class="eyebrow">ÚTVONAL-ÖSSZESÍTŐ</p>
+<h1>Minden túra mögött<br>ott egy történet.</h1>
+<p class="lead">Töltsd fel a GPX-fájlodat, és nézd meg a bejárt távolságot, a szintadatokat és az útvonal szakaszait.</p>
+<section class="card upload">
+  <h2>Új útvonal</h2>
+  <form action="{{ url_for('web_upload') }}" method="post" enctype="multipart/form-data">
+    <label for="file">GPX-fájl kiválasztása</label>
+    <input id="file" name="file" type="file" accept=".gpx" required aria-describedby="file-help">
+    <p id="file-help" class="muted">GPX 1.0 vagy 1.1 · legfeljebb 2 MiB és 50 000 pont</p>
+    <button type="submit">Útvonal feldolgozása →</button>
+  </form>
+</section>
+<section>
+  <div class="section-heading"><h2>Legutóbbi feltöltések</h2><span class="muted">Legfeljebb 50 útvonal</span></div>
+  {% if tracks %}
+  <ul class="track-list">
+    {% for track in tracks %}
+    <li><a href="{{ url_for('detail', track_id=track.id) }}">
+      <div><strong>{{ track.result.name if track.result else track.filename }}</strong>
+        <small>{{ track.filename }} · {{ track.created_at[:16]|replace('T', ' ') }} UTC</small></div>
+      <span class="badge {{ track.status }}">{{ {'queued':'Feldolgozásra vár', 'done':'Kész', 'failed':'Hibás fájl'}[track.status] }}</span>
+    </a></li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <div class="empty">Még nincs feltöltött útvonal. Próbáld ki a projekt <code>samples/tura.gpx</code> mintafájljával.</div>
+  {% endif %}
+</section>
+{% endblock %}

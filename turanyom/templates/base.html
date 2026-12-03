@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% block refresh %}{% endblock %}
+  <title>{% block title %}TúraNyom{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header><a class="brand" href="{{ url_for('home') }}">△ TúraNyom</a><span>Az útvonalad, számokban.</span></header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer>GPX-feldolgozás · Távolság kilométerben, magasság méterben</footer>
+</body>
+</html>

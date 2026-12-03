@@ -1,0 +1,14 @@
+{
+  "tested_at_utc": "2026-12-02T21:15:53.559237+00:00",
+  "execution": "Assistant development environment; Python 3.12.16; no Docker available.",
+  "pytest_exit_code": 0,
+  "pip_check_exit_code": 0,
+  "integration_status": "Not run: PostgreSQL socket creation blocked by execution environment; no TEST_DATABASE_URL configured.",
+  "not_run": [
+    "PostgreSQL integration tests (7 skipped)",
+    "Docker build/Compose runtime",
+    "HTTP smoke against real services",
+    "GitHub Actions",
+    "user WSL machine"
+  ]
+}

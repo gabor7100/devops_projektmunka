@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="TuraNyom synthetic sample" xmlns="http://www.topografix.com/GPX/1/1">
+  <trk><name>Mintatúra – erdei kör</name><trkseg>
+    <trkpt lat="47.7000" lon="18.9000"><ele>300</ele></trkpt>
+    <trkpt lat="47.7010" lon="18.9020"><ele>320</ele></trkpt>
+    <trkpt lat="47.7030" lon="18.9040"><ele>350</ele></trkpt>
+    <trkpt lat="47.7040" lon="18.9010"><ele>330</ele></trkpt>
+    <trkpt lat="47.7020" lon="18.8990"><ele>310</ele></trkpt>
+    <trkpt lat="47.7000" lon="18.9000"><ele>300</ele></trkpt>
+  </trkseg></trk>
+</gpx>

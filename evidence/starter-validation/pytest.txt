@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/scratch/d0292dad46a9/.turanyom-venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/scratch/d0292dad46a9/turanyom
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.14.9
+collecting ... collected 34 items
+
+tests/test_gpx.py::test_equator_degree_has_known_distance PASSED         [  2%]
+tests/test_gpx.py::test_multiple_segments_are_not_bridged PASSED         [  5%]
+tests/test_gpx.py::test_ascent_descent_and_points_from_sample PASSED     [  8%]
+tests/test_gpx.py::test_missing_elevation_is_not_a_zero_measurement PASSED [ 11%]
+tests/test_gpx.py::test_route_supported[1.0] PASSED                      [ 14%]
+tests/test_gpx.py::test_route_supported[1.1] PASSED                      [ 17%]
+tests/test_gpx.py::test_track_and_route_are_not_double_counted PASSED    [ 20%]
+tests/test_gpx.py::test_invalid_input_rejected[] PASSED                  [ 23%]
+tests/test_gpx.py::test_invalid_input_rejected[not xml] PASSED           [ 26%]
+tests/test_gpx.py::test_invalid_input_rejected[<gpx>] PASSED             [ 29%]
+tests/test_gpx.py::test_invalid_input_rejected[<gpx/>] PASSED            [ 32%]
+tests/test_gpx.py::test_invalid_input_rejected[<gpx xmlns="http://www.topografix.com/GPX/1/1" version="1.1" creator="test"></gpx>] PASSED [ 35%]
+tests/test_gpx.py::test_invalid_input_rejected[bad5] PASSED              [ 38%]
+tests/test_gpx.py::test_invalid_input_rejected[bad6] PASSED              [ 41%]
+tests/test_gpx.py::test_invalid_input_rejected[bad7] PASSED              [ 44%]
+tests/test_gpx.py::test_invalid_input_rejected[bad8] PASSED              [ 47%]
+tests/test_gpx.py::test_invalid_input_rejected[bad9] PASSED              [ 50%]
+tests/test_gpx.py::test_invalid_input_rejected[bad10] PASSED             [ 52%]
+tests/test_gpx.py::test_invalid_input_rejected[bad11] PASSED             [ 55%]
+tests/test_gpx.py::test_invalid_input_rejected[bad12] PASSED             [ 58%]
+tests/test_gpx.py::test_external_entity_and_dtd_rejected PASSED          [ 61%]
+tests/test_gpx.py::test_point_limit PASSED                               [ 64%]
+tests/test_integration.py::test_upload_process_download_and_ui SKIPPED   [ 67%]
+tests/test_integration.py::test_bad_file_fails_then_corrected_upload_succeeds SKIPPED [ 70%]
+tests/test_integration.py::test_repeated_delivery_does_not_change_finished_result SKIPPED [ 73%]
+tests/test_integration.py::test_worker_death_keeps_same_job_and_file SKIPPED [ 76%]
+tests/test_integration.py::test_two_workers_take_different_jobs SKIPPED  [ 79%]
+tests/test_integration.py::test_upload_limits_and_validation SKIPPED     [ 82%]
+tests/test_integration.py::test_health_and_metrics SKIPPED (TEST_DAT...) [ 85%]
+tests/test_web.py::test_upload_requires_file_and_gpx_extension PASSED    [ 88%]
+tests/test_web.py::test_upload_size_limit_precedes_database PASSED       [ 91%]
+tests/test_web.py::test_upload_is_accepted_for_async_processing PASSED   [ 94%]
+tests/test_web.py::test_route_name_is_escaped_in_html PASSED             [ 97%]
+tests/test_web.py::test_liveness_does_not_require_database PASSED        [100%]
+
+======================== 27 passed, 7 skipped in 0.58s =========================

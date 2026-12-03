@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}{{ track.filename }} · TúraNyom{% endblock %}
+{% block refresh %}{% if track.status == 'queued' %}<meta http-equiv="refresh" content="3">{% endif %}{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('home') }}">← Összes feltöltés</a>
+<p class="eyebrow">ÚTVONAL RÉSZLETEI</p>
+<h1>{{ track.result.name if track.result else track.filename }}</h1>
+<p class="muted">{{ track.filename }} · {{ track.created_at[:16]|replace('T', ' ') }} UTC</p>
+{% if track.status == 'queued' %}
+<section class="card"><span class="badge queued">Feldolgozásra vár</span>
+  <h2>A fájlodat elmentettük.</h2>
+  <p>A háttérfeldolgozó hamarosan elkészíti az összesítést. Az oldal automatikusan frissül.</p>
+  <p class="muted">Ha a feldolgozó átmenetileg nem fut, a feltöltés megmarad. Ez az állapot a számítás befejezéséig látszik.</p>
+</section>
+{% elif track.status == 'failed' %}
+<section class="card"><span class="badge failed">Hibás fájl</span><h2>Ezt az útvonalat nem sikerült feldolgozni.</h2>
+  <p>{{ track.error }}</p><p>Javítsd a fájlt vagy válassz másik GPX-et, majd töltsd fel újra.</p>
+  <a class="button" href="{{ url_for('home') }}">Új fájl feltöltése</a>
+</section>
+{% else %}
+{% set result = track.result %}
+<div class="stats">
+  <section class="card stat"><span>Távolság</span><strong>{{ '%.3f'|format(result.distance_km) }} <small>km</small></strong></section>
+  <section class="card stat"><span>Szintemelkedés</span><strong>{% if result.elevation_gain_m is not none %}{{ result.elevation_gain_m }} <small>m</small>{% else %}—{% endif %}</strong></section>
+  <section class="card stat"><span>Szintcsökkenés</span><strong>{% if result.elevation_loss_m is not none %}{{ result.elevation_loss_m }} <small>m</small>{% else %}—{% endif %}</strong></section>
+</div>
+<section class="card">
+  <h2>A mérés részletei</h2>
+  <dl><dt>Feldolgozott pontok</dt><dd>{{ result.point_count }}</dd>
+    <dt>Különálló szakaszok</dt><dd>{{ result.segment_count }}</dd>
+    <dt>Magasságadatot tartalmazó pontok</dt><dd>{{ result.elevation_points }} / {{ result.point_count }}</dd>
+    <dt>Adatforrás</dt><dd>{{ 'Rögzített nyomvonal (track)' if result.source == 'track' else 'Tervezett útvonal (route)' }}</dd>
+  </dl>
+  <p>A távolság a szomszédos pontok közötti gömbi távolságok összege. A különálló szakaszok közötti hézagokat nem kötjük össze.</p>
+  {% for warning in result.warnings %}<p class="notice">{{ warning }}</p>{% endfor %}
+  <a class="button" href="{{ url_for('download', track_id=track.id) }}">Összesítés letöltése (JSON)</a>
+</section>
+{% endif %}
+<p class="muted identifier">Feltöltés azonosítója: {{ track.id }}</p>
+{% endblock %}
