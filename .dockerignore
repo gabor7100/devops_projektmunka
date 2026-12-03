@@ -5,6 +5,8 @@ __pycache__
 **/__pycache__
 .pytest_cache
 .env
+.local
+backups
 evidence
 tests
 docs
