@@ -1,9 +1,13 @@
 """Kis, standard konyvtaras ellenorzo: titoklelet-szures es kiadasi dontesi osszesito."""
 import argparse
 import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scripts.image_identity import verify_archive
 
 
 def load(path):
@@ -38,8 +42,10 @@ def secret_summary(report):
 def evaluate(scan, sbom, image_id, policy):
     if scan.get("SchemaVersion") != 2 or scan.get("ArtifactType") != "container_image":
         raise ValueError("Nem tamogatott vagy hianyos image scan.")
-    if not image_id.startswith("sha256:") or scan.get("Metadata", {}).get("ImageID") != image_id:
-        raise ValueError("A scan imageID-ja nem egyezik az elkeszitett image azonositójaval.")
+    observed_id = scan.get("Metadata", {}).get("ImageID")
+    if not re.fullmatch(r"sha256:[0-9a-f]{64}", image_id) or observed_id != image_id:
+        raise ValueError(f"A scan imageID-ja elter az archivum konfiguracio-digestjetol: "
+                         f"vart={image_id}, mert={observed_id}.")
     results = scan.get("Results")
     if not isinstance(results, list) or not results:
         raise ValueError("Ures image scan: ez nem bizonyit serulekenyseg-mentesseget.")
@@ -104,7 +110,12 @@ def main(argv=None):
             print(f"Secret check: {summary['status']}; findings: {summary['count']}")
             return 1 if summary["count"] else 0
         reports = Path(args.reports)
-        image_id = load(reports / "metadata.json")["image_id"]
+        metadata = load(reports / "metadata.json")
+        if metadata["archive"] != "turanyom-image.tar.gz":
+            raise ValueError("Varatlan image-archivumnev.")
+        identity = verify_archive(reports.parent / metadata["archive"], metadata)
+        image_id = identity["image_id"]
+        print(f"Verified archive config ID: {image_id}; Docker store ID: {metadata.get('docker_image_id')}")
         decision = evaluate(load(reports / "vulnerabilities.json"), load(reports / "sbom.cdx.json"),
                             image_id, load(args.policy))
         save(reports / "decision.json", decision)

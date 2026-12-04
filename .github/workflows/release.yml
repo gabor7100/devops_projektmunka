@@ -39,6 +39,8 @@ jobs:
             exit 1
           fi
           mkdir -p .local/release/reports .local/release/cache
+          docker version --format '{{json .}}' > .local/release/reports/docker-version.json
+          docker info --format '{{json .DriverStatus}}' > .local/release/reports/docker-storage.json
           docker pull python:3.12-slim
           docker pull postgres:16-alpine
           docker pull "$TRIVY_TAG"
@@ -92,7 +94,9 @@ jobs:
 
       - name: Archive image and collect full vulnerability report
         run: |
+          test "$(docker image inspect "$IMAGE_REF" --format '{{.Id}}')" = "$IMAGE_ID"
           docker save -o .local/release/image.tar "$IMAGE_REF"
+          test "$(docker image inspect "$IMAGE_REF" --format '{{.Id}}')" = "$IMAGE_ID"
           docker run --rm --user "$(id -u):$(id -g)" \
             -v "$PWD/.local/release:/work" "$SCANNER_IMAGE" image \
             --cache-dir /work/cache --input /work/image.tar --timeout 10m \
@@ -117,11 +121,17 @@ jobs:
           import hashlib, json, os
           from datetime import datetime, timezone
           from pathlib import Path
+          from scripts.image_identity import archive_identity
           root = Path('.local/release')
           def sha(path):
               with path.open('rb') as stream:
                   return hashlib.file_digest(stream, 'sha256').hexdigest()
           image = json.loads((root / 'reports/image-inspect.json').read_text())[0]
+          identity = archive_identity(root / 'image.tar', os.environ['IMAGE_REF'])
+          if identity['platform'] != image['Os'] + '/' + image['Architecture']:
+              raise SystemExit('Az archivum es a build platformja elter.')
+          (root / 'reports/image-identity.json').write_text(json.dumps({
+              **identity, 'docker_image_id': os.environ['IMAGE_ID']}, indent=2) + '\n')
           metadata = {
               'created_at_utc': datetime.now(timezone.utc).isoformat(),
               'source_commit': os.environ['GITHUB_SHA'],
@@ -130,8 +140,9 @@ jobs:
               'workflow_run': f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
               'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
               'version': os.environ['REQUESTED_VERSION'],
-              'image_ref': os.environ['IMAGE_REF'], 'image_id': os.environ['IMAGE_ID'],
-              'platform': image['Os'] + '/' + image['Architecture'],
+              'image_ref': os.environ['IMAGE_REF'], 'image_id': identity['image_id'],
+              'image_id_kind': 'sha256-image-config', 'docker_image_id': os.environ['IMAGE_ID'],
+              'platform': identity['platform'],
               'base_image': os.environ['BASE_IMAGE'],
               'postgres_test_image': os.environ['POSTGRES_IMAGE'],
               'scanner_image': os.environ['SCANNER_IMAGE'],

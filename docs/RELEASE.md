@@ -37,7 +37,11 @@ Ez a workflow nem telepít és nem hoz létre nyilvános GitHub Release-t.
 A web és worker ugyanazt az alkalmazásimage-et használja. Az eredményül kapott
 archívumot később új build nélkül lehet betölteni és másik környezetbe továbbvinni.
 Az image SHA-val kiegészített tagje emberileg olvasható jelölés; a tényleges
-azonosság ellenőrzésére az image ID és az archívumhash szolgál.
+azonosság ellenőrzésére a nyers image-konfiguráció SHA-256 digestje és az
+archívumhash szolgál. A `metadata.json` `image_id` mezője a konfiguráció digestje;
+a Docker által kiírt `.Id` külön, `docker_image_id` néven szerepel. A containerd
+image store mellett utóbbi manifest/index digest is lehet, ezért a kettő
+közvetlen összehasonlítása hibás lehet.
 
 ## Kiadási szabály
 
@@ -46,7 +50,10 @@ blokkolja az image artifact feltöltését**, attól függetlenül, hogy van-e m
 csomagverzió. Az alacsonyabb szintek is megmaradnak a teljes jelentésben.
 A forrásban talált titokminta szintén blokkol. Nincs automatikus kivétellista.
 
-Az ellenőrző ezenfelül megköveteli a build és a scan image ID-jának egyezését,
+Az ellenőrző ezenfelül a kipróbált image mentett archívumából önállóan
+kiszámítja a konfiguráció digestjét, és megköveteli ennek egyezését a scan
+`Metadata.ImageID` értékével. Ellenőrzi az archívum hash-ét, tagjét, platformját
+és OCI forráscommit-/verziócímkéjét. Továbbra is megköveteli
 az OS-csomaglistát és az alkalmazás négy alapcsomagjának jelenlétét a Python-scanben
 és az SBOM-ban. Üres vagy hibás jelentés nem számít sikernek.
 
@@ -68,6 +75,8 @@ kiadási ellenőrzés eltérő feltételeket vizsgál.
 |---|---|
 | `turanyom-reports-<SHA>-<run>-<attempt>` | jelentéscsomag, a sikertelen futás meglévő eredményeit is feltölti |
 | `metadata.json` | forráscommit, verzió, image ID, platform, alapimage- és scanner-digest, archívum/report hash-ek, workflow-link |
+| `image-identity.json` | az archívumból számított konfiguráció-digest és a külön rögzített Docker-azonosító |
+| `docker-version.json`, `docker-storage.json` | a buildkörnyezet Docker-verziója és tárolóadatai |
 | `vulnerabilities.json` | teljes sérülékenységi jelentés és csomaglista |
 | `vulnerabilities.txt` | olvasható változat |
 | `sbom.cdx.json` | CycloneDX komponensjegyzék |
@@ -94,15 +103,18 @@ sha256sum -c image.sha256
 docker load -i turanyom-image.tar.gz
 ```
 
-A `metadata.json` `image_ref` értékét behelyettesítve:
+A projekt gyökeréből, a `metadata.json` `image_ref` értékét behelyettesítve:
 
 ```bash
-docker image inspect "IDE_AZ_IMAGE_REF" --format '{{.Id}}'
+python3 scripts/image_identity.py docker "IDE_AZ_IMAGE_REF"
 ```
 
-Az eredmény egyezzen a `metadata.json` `image_id` értékével.
-Az image ID nem azonos a tömörített archívum SHA-256-ával vagy egy registry-manifest
-digestjével. Ebben a lépésben nincs registry-feltöltés és digitális aláírás.
+A kimenet `image_id` mezője egyezzen a `metadata.json` `image_id` értékével.
+Az ellenőrző ideiglenesen exportálja a helyi image-et, meghatározza a
+konfiguráció digestjét, majd törli az ideiglenes exportot; nincs új build.
+A `docker image inspect .Id` értékét ne hasonlítsd közvetlenül ehhez a mezőhöz.
+A konfiguráció digestje nem azonos a tömörített archívum SHA-256-ával vagy egy
+registry-manifest digestjével. Ebben a lépésben nincs registry-feltöltés és digitális aláírás.
 
 ## A saját kiadási döntés rövid mintája
 
@@ -130,12 +142,13 @@ A PostgreSQL a tesztkörnyezet része; ebben a lépésben a saját alkalmazásim
 
 ## Ellenőrzési állapot
 
-A frissítés készítésekor az asszisztens környezetében 41 adatbázis nélküli
-teszt sikeres, köztük 14 kiadási szabályteszt. A hét PostgreSQL-integrációs teszt
-itt nem futtatható. Az actionlint és a hozzá kapcsolt ShellCheck a két workflow-n
-hiba nélkül lefutott. A kiadási workflow valós Docker-/Trivy-futását az első
-GitHub Actions futásnak kell igazolnia. A mintajelentésekkel végzett teszt nem
-helyettesíti a saját image sérülékenységvizsgálatát.
+Az image-azonossági javítással az asszisztens környezetében 68 adatbázis nélküli
+teszt sikeres. A hét PostgreSQL-integrációs teszt itt nem futtatható.
+Az actionlint és a hozzá kapcsolt ShellCheck a három workflow-n hiba nélkül
+lefutott. A részletes helyi eredmény az `evidence/release-identity-fix/` alatt
+található. A javított kiadási workflow valós Docker-/Trivy-futását az új
+GitHub Actions futásnak kell igazolnia. A szintetikus archívumokkal és
+jelentésekkel végzett teszt nem helyettesíti a saját image vizsgálatát.
 
 ## Források
 

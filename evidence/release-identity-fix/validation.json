@@ -1,0 +1,40 @@
+{
+  "timestamp_utc": "2026-12-04T13:07:54.749376+00:00",
+  "performed_by": "assistant execution environment",
+  "python": "Python 3.12.16",
+  "checks": [
+    {
+      "command": [
+        "/workspace/scratch/d0292dad46a9/.turanyom-venv/bin/python",
+        "-m",
+        "pytest",
+        "-m",
+        "not integration",
+        "-v"
+      ],
+      "exit_code": 0,
+      "output": "pytest.txt"
+    },
+    {
+      "command": [
+        "/workspace/scratch/d0292dad46a9/.turanyom-venv/bin/actionlint",
+        ".github/workflows/release.yml",
+        ".github/workflows/ci.yml",
+        ".github/workflows/deployment.yml"
+      ],
+      "exit_code": 0,
+      "output": "actionlint.txt"
+    },
+    {
+      "command": [
+        "/workspace/scratch/d0292dad46a9/.turanyom-venv/bin/python",
+        "scripts/image_identity.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "output": "identity-cli-help.txt"
+    }
+  ],
+  "result": "68 passed, 7 PostgreSQL integration tests deselected",
+  "limits": "Synthetic archive and scan fixtures. No live Docker, Trivy, PostgreSQL or Kubernetes integration run here."
+}

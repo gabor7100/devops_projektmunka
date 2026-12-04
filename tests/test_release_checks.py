@@ -1,4 +1,5 @@
 import json
+import hashlib
 
 import pytest
 
@@ -86,3 +87,27 @@ def test_malformed_secret_evidence_cannot_pass():
 
 def test_missing_report_causes_nonzero_exit(tmp_path):
     assert main(["gate", str(tmp_path)]) == 2
+
+
+@pytest.mark.parametrize('layout', ['docker', 'containerd'])
+def test_gate_accepts_archive_config_identity_and_rejects_another_scan(tmp_path, image_archive, layout):
+    archive = tmp_path / 'turanyom-image.tar.gz'
+    identity = image_archive(archive, layout=layout)
+    reports = tmp_path / 'reports'
+    reports.mkdir()
+    metadata = {**identity, 'archive': archive.name,
+                'archive_sha256': hashlib.sha256(archive.read_bytes()).hexdigest(),
+                'source_commit': 'b' * 40, 'version': '0.1.0'}
+    (reports / 'metadata.json').write_text(json.dumps(metadata))
+    scan, sbom = sample()
+    scan['Metadata']['ImageID'] = identity['image_id']
+    (reports / 'vulnerabilities.json').write_text(json.dumps(scan))
+    (reports / 'sbom.cdx.json').write_text(json.dumps(sbom))
+    policy_path = reports / 'policy.json'
+    policy_path.write_text(json.dumps(POLICY))
+    args = ['gate', str(reports), '--policy', str(policy_path)]
+    assert main(args) == 0
+    assert json.loads((reports / 'decision.json').read_text())['status'] == 'PASS_AUTOMATED'
+    scan['Metadata']['ImageID'] = 'sha256:' + 'f' * 64
+    (reports / 'vulnerabilities.json').write_text(json.dumps(scan))
+    assert main(args) == 2

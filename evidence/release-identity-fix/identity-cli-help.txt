@@ -1,0 +1,12 @@
+usage: image_identity.py [-h] {archive,docker} ...
+
+Docker-save archivum konfiguracio-digestje; fuggetlen a Docker
+tarolotipusatol.
+
+positional arguments:
+  {archive,docker}
+
+options:
+  -h, --help        show this help message and exit
+
+Exit code: 0
