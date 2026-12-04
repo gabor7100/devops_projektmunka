@@ -41,12 +41,12 @@ jobs:
           mkdir -p .local/release/reports .local/release/cache
           docker version --format '{{json .}}' > .local/release/reports/docker-version.json
           docker info --format '{{json .DriverStatus}}' > .local/release/reports/docker-storage.json
-          docker pull python:3.12-slim
+          docker pull python:3.12-alpine3.24
           docker pull postgres:16-alpine
           docker pull "$TRIVY_TAG"
           {
             echo "IMAGE_REF=turanyom:v${REQUESTED_VERSION}-${GITHUB_SHA}"
-            echo "BASE_IMAGE=$(docker image inspect python:3.12-slim --format '{{index .RepoDigests 0}}')"
+            echo "BASE_IMAGE=$(docker image inspect python:3.12-alpine3.24 --format '{{index .RepoDigests 0}}')"
             echo "POSTGRES_IMAGE=$(docker image inspect postgres:16-alpine --format '{{index .RepoDigests 0}}')"
             echo "SCANNER_IMAGE=$(docker image inspect "$TRIVY_TAG" --format '{{index .RepoDigests 0}}')"
           } >> "$GITHUB_ENV"

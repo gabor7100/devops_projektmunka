@@ -1,11 +1,11 @@
-ARG PYTHON_BASE=python:3.12-slim
+ARG PYTHON_BASE=python:3.12-alpine3.24
 FROM ${PYTHON_BASE}
 ARG APP_VERSION=0.1.0
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 APP_VERSION=${APP_VERSION}
 WORKDIR /app
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt && pip check \
-    && groupadd --gid 10001 student && useradd --uid 10001 --gid 10001 --no-create-home student
+    && addgroup -S -g 10001 student && adduser -S -D -H -u 10001 -G student student
 COPY turanyom ./turanyom
 COPY scripts ./scripts
 COPY samples ./samples
