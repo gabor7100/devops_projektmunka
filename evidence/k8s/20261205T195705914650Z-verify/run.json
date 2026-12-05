@@ -1,0 +1,10 @@
+{
+  "time_utc": "20261205T195705914650Z",
+  "command": {
+    "command": "verify",
+    "environment": "production-like"
+  },
+  "source_commit": "4b2c6683fa13f8ae2b2f4d21344fc24a77101e95",
+  "exit_code": 0,
+  "error": null
+}

@@ -1,0 +1,181 @@
++ git rev-parse HEAD
+4b2c6683fa13f8ae2b2f4d21344fc24a77101e95
+Exit: 0
++ git diff -- deploy scripts/k8s.py scripts/install_tools.py
+Exit: 0
++ docker info --format '{{.ID}}'
+07bb9784-715c-42fa-b3e7-a8235fe4c6ab
+Exit: 0
++ docker inspect turanyom-devops-control-plane --format '{{.Id}}'
+62742d665388865bd330e515efef2c7e8179ee1bad49c0efccab4ad7a8e2caf6
+Exit: 0
++ '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/bin/kubectl' --kubeconfig '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/k8s/kubeconfig' --context kind-turanyom-devops -n turanyom-staging get deployment,statefulset,pods,service,pvc
+NAME                              READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/turanyom-web      1/1     1            1           123m
+deployment.apps/turanyom-worker   1/1     1            1           123m
+
+NAME                           READY   AGE
+statefulset.apps/turanyom-db   1/1     123m
+
+NAME                                   READY   STATUS    RESTARTS   AGE
+pod/turanyom-db-0                      1/1     Running   0          123m
+pod/turanyom-web-6cd5cfddc4-q8gt8      1/1     Running   0          23m
+pod/turanyom-worker-5c584fdbf4-t6nr2   1/1     Running   0          23m
+
+NAME                   TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)          AGE
+service/turanyom-db    ClusterIP   None           <none>        5432/TCP         123m
+service/turanyom-web   NodePort    10.96.96.227   <none>        8080:30086/TCP   123m
+
+NAME                                       STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/data-turanyom-db-0   Bound    pvc-fbee83ea-7086-42b6-a06a-08ea44767e93   1Gi        RWO            standard       <unset>                 123m
+Exit: 0
++ '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/bin/kubectl' --kubeconfig '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/k8s/kubeconfig' --context kind-turanyom-devops -n turanyom-staging get events --sort-by=.metadata.creationTimestamp
+LAST SEEN   TYPE      REASON              OBJECT                                  MESSAGE
+32m         Normal    Scheduled           pod/turanyom-web-b479bf48c-dngt9        Successfully assigned turanyom-staging/turanyom-web-b479bf48c-dngt9 to turanyom-devops-control-plane
+32m         Normal    ScalingReplicaSet   deployment/turanyom-worker              Scaled up replica set turanyom-worker-5dfd54dc55 from 0 to 1
+32m         Normal    SuccessfulCreate    replicaset/turanyom-worker-5dfd54dc55   Created pod: turanyom-worker-5dfd54dc55-wm5xw
+32m         Normal    Scheduled           pod/turanyom-worker-5dfd54dc55-wm5xw    Successfully assigned turanyom-staging/turanyom-worker-5dfd54dc55-wm5xw to turanyom-devops-control-plane
+32m         Normal    ScalingReplicaSet   deployment/turanyom-web                 Scaled up replica set turanyom-web-b479bf48c from 0 to 1
+32m         Normal    SuccessfulCreate    replicaset/turanyom-web-b479bf48c       Created pod: turanyom-web-b479bf48c-dngt9
+32m         Normal    Pulled              pod/turanyom-worker-5dfd54dc55-wm5xw    Container image "turanyom:v0.1.1-e4ab07a1eca3d8d39d74c6baad6fe57ac864fc26" already present on machine
+32m         Normal    Pulled              pod/turanyom-web-b479bf48c-dngt9        Container image "turanyom:v0.1.1-e4ab07a1eca3d8d39d74c6baad6fe57ac864fc26" already present on machine
+32m         Normal    Started             pod/turanyom-worker-5dfd54dc55-wm5xw    Started container wait-for-database
+32m         Normal    Created             pod/turanyom-worker-5dfd54dc55-wm5xw    Created container: wait-for-database
+32m         Normal    Started             pod/turanyom-web-b479bf48c-dngt9        Started container wait-for-database
+32m         Normal    Created             pod/turanyom-web-b479bf48c-dngt9        Created container: wait-for-database
+32m         Normal    Started             pod/turanyom-web-b479bf48c-dngt9        Started container web
+32m         Normal    Started             pod/turanyom-worker-5dfd54dc55-wm5xw    Started container worker
+32m         Normal    Pulled              pod/turanyom-worker-5dfd54dc55-wm5xw    Container image "turanyom:v0.1.1-e4ab07a1eca3d8d39d74c6baad6fe57ac864fc26" already present on machine
+32m         Normal    Pulled              pod/turanyom-web-b479bf48c-dngt9        Container image "turanyom:v0.1.1-e4ab07a1eca3d8d39d74c6baad6fe57ac864fc26" already present on machine
+32m         Normal    Created             pod/turanyom-web-b479bf48c-dngt9        Created container: web
+32m         Normal    Created             pod/turanyom-worker-5dfd54dc55-wm5xw    Created container: worker
+32m         Normal    Killing             pod/turanyom-worker-5c584fdbf4-fzrfb    Stopping container worker
+32m         Normal    ScalingReplicaSet   deployment/turanyom-worker              Scaled down replica set turanyom-worker-5c584fdbf4 from 1 to 0
+32m         Normal    SuccessfulDelete    replicaset/turanyom-worker-5c584fdbf4   Deleted pod: turanyom-worker-5c584fdbf4-fzrfb
+32m         Normal    ScalingReplicaSet   deployment/turanyom-web                 Scaled down replica set turanyom-web-6cd5cfddc4 from 1 to 0
+32m         Normal    SuccessfulDelete    replicaset/turanyom-web-6cd5cfddc4      Deleted pod: turanyom-web-6cd5cfddc4-6rfj4
+32m         Normal    Killing             pod/turanyom-web-6cd5cfddc4-6rfj4       Stopping container web
+32m         Warning   Unhealthy           pod/turanyom-web-6cd5cfddc4-6rfj4       Readiness probe failed: Get "http://10.244.0.5:8080/readyz": dial tcp 10.244.0.5:8080: connect: connection refused
+23m         Normal    ScalingReplicaSet   deployment/turanyom-worker              Scaled up replica set turanyom-worker-5c584fdbf4 from 0 to 1
+23m         Normal    Scheduled           pod/turanyom-web-6cd5cfddc4-q8gt8       Successfully assigned turanyom-staging/turanyom-web-6cd5cfddc4-q8gt8 to turanyom-devops-control-plane
+23m         Normal    ScalingReplicaSet   deployment/turanyom-web                 Scaled up replica set turanyom-web-6cd5cfddc4 from 0 to 1
+23m         Normal    Scheduled           pod/turanyom-worker-5c584fdbf4-t6nr2    Successfully assigned turanyom-staging/turanyom-worker-5c584fdbf4-t6nr2 to turanyom-devops-control-plane
+23m         Normal    SuccessfulCreate    replicaset/turanyom-web-6cd5cfddc4      Created pod: turanyom-web-6cd5cfddc4-q8gt8
+23m         Normal    SuccessfulCreate    replicaset/turanyom-worker-5c584fdbf4   Created pod: turanyom-worker-5c584fdbf4-t6nr2
+23m         Normal    Created             pod/turanyom-web-6cd5cfddc4-q8gt8       Created container: wait-for-database
+23m         Normal    Pulled              pod/turanyom-web-6cd5cfddc4-q8gt8       Container image "turanyom:v0.1.0-e21e06a9534140a5383a454014481c0b3c0fcf7e" already present on machine
+23m         Normal    Started             pod/turanyom-worker-5c584fdbf4-t6nr2    Started container wait-for-database
+23m         Normal    Created             pod/turanyom-worker-5c584fdbf4-t6nr2    Created container: wait-for-database
+23m         Normal    Pulled              pod/turanyom-worker-5c584fdbf4-t6nr2    Container image "turanyom:v0.1.0-e21e06a9534140a5383a454014481c0b3c0fcf7e" already present on machine
+23m         Normal    Started             pod/turanyom-web-6cd5cfddc4-q8gt8       Started container wait-for-database
+23m         Normal    Started             pod/turanyom-worker-5c584fdbf4-t6nr2    Started container worker
+23m         Normal    Created             pod/turanyom-worker-5c584fdbf4-t6nr2    Created container: worker
+23m         Normal    Pulled              pod/turanyom-worker-5c584fdbf4-t6nr2    Container image "turanyom:v0.1.0-e21e06a9534140a5383a454014481c0b3c0fcf7e" already present on machine
+23m         Normal    Started             pod/turanyom-web-6cd5cfddc4-q8gt8       Started container web
+23m         Normal    Created             pod/turanyom-web-6cd5cfddc4-q8gt8       Created container: web
+23m         Normal    Pulled              pod/turanyom-web-6cd5cfddc4-q8gt8       Container image "turanyom:v0.1.0-e21e06a9534140a5383a454014481c0b3c0fcf7e" already present on machine
+23m         Normal    SuccessfulDelete    replicaset/turanyom-worker-5dfd54dc55   Deleted pod: turanyom-worker-5dfd54dc55-wm5xw
+23m         Normal    Killing             pod/turanyom-worker-5dfd54dc55-wm5xw    Stopping container worker
+23m         Normal    ScalingReplicaSet   deployment/turanyom-worker              Scaled down replica set turanyom-worker-5dfd54dc55 from 1 to 0
+23m         Normal    SuccessfulDelete    replicaset/turanyom-web-b479bf48c       Deleted pod: turanyom-web-b479bf48c-dngt9
+23m         Normal    Killing             pod/turanyom-web-b479bf48c-dngt9        Stopping container web
+23m         Normal    ScalingReplicaSet   deployment/turanyom-web                 Scaled down replica set turanyom-web-b479bf48c from 1 to 0
+Exit: 0
++ '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/bin/kubectl' --kubeconfig '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/k8s/kubeconfig' --context kind-turanyom-devops -n turanyom-production-like get deployment,statefulset,pods,service,pvc
+NAME                              READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/turanyom-web      2/2     2            2           119m
+deployment.apps/turanyom-worker   1/1     1            1           119m
+
+NAME                           READY   AGE
+statefulset.apps/turanyom-db   1/1     119m
+
+NAME                                   READY   STATUS    RESTARTS   AGE
+pod/turanyom-db-0                      1/1     Running   0          119m
+pod/turanyom-web-6cd5cfddc4-86ns8      1/1     Running   0          22m
+pod/turanyom-web-6cd5cfddc4-gb4vk      1/1     Running   0          22m
+pod/turanyom-worker-5c584fdbf4-z5sjt   1/1     Running   0          22m
+
+NAME                   TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)          AGE
+service/turanyom-db    ClusterIP   None           <none>        5432/TCP         119m
+service/turanyom-web   NodePort    10.96.48.158   <none>        8080:30087/TCP   119m
+
+NAME                                       STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/data-turanyom-db-0   Bound    pvc-c6089748-c262-42f3-b23e-543a9543eed8   1Gi        RWO            standard       <unset>                 119m
+Exit: 0
++ '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/bin/kubectl' --kubeconfig '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/k8s/kubeconfig' --context kind-turanyom-devops -n turanyom-production-like get events --sort-by=.metadata.creationTimestamp
+LAST SEEN   TYPE      REASON              OBJECT                                  MESSAGE
+25m         Normal    Pulled              pod/turanyom-web-b479bf48c-mwgjf        Container image "turanyom:v0.1.1-e4ab07a1eca3d8d39d74c6baad6fe57ac864fc26" already present on machine
+25m         Normal    Created             pod/turanyom-web-b479bf48c-mwgjf        Created container: wait-for-database
+25m         Normal    ScalingReplicaSet   deployment/turanyom-worker              Scaled up replica set turanyom-worker-5dfd54dc55 from 0 to 1
+25m         Normal    ScalingReplicaSet   deployment/turanyom-web                 Scaled up replica set turanyom-web-b479bf48c from 0 to 1
+25m         Normal    SuccessfulCreate    replicaset/turanyom-worker-5dfd54dc55   Created pod: turanyom-worker-5dfd54dc55-249gt
+25m         Normal    SuccessfulCreate    replicaset/turanyom-web-b479bf48c       Created pod: turanyom-web-b479bf48c-mwgjf
+25m         Normal    Scheduled           pod/turanyom-web-b479bf48c-mwgjf        Successfully assigned turanyom-production-like/turanyom-web-b479bf48c-mwgjf to turanyom-devops-control-plane
+25m         Normal    Scheduled           pod/turanyom-worker-5dfd54dc55-249gt    Successfully assigned turanyom-production-like/turanyom-worker-5dfd54dc55-249gt to turanyom-devops-control-plane
+25m         Normal    Pulled              pod/turanyom-worker-5dfd54dc55-249gt    Container image "turanyom:v0.1.1-e4ab07a1eca3d8d39d74c6baad6fe57ac864fc26" already present on machine
+25m         Normal    Created             pod/turanyom-worker-5dfd54dc55-249gt    Created container: wait-for-database
+25m         Normal    Started             pod/turanyom-worker-5dfd54dc55-249gt    Started container wait-for-database
+25m         Normal    Started             pod/turanyom-web-b479bf48c-mwgjf        Started container wait-for-database
+25m         Normal    Started             pod/turanyom-worker-5dfd54dc55-249gt    Started container worker
+25m         Normal    Pulled              pod/turanyom-web-b479bf48c-mwgjf        Container image "turanyom:v0.1.1-e4ab07a1eca3d8d39d74c6baad6fe57ac864fc26" already present on machine
+25m         Normal    Created             pod/turanyom-worker-5dfd54dc55-249gt    Created container: worker
+25m         Normal    Pulled              pod/turanyom-worker-5dfd54dc55-249gt    Container image "turanyom:v0.1.1-e4ab07a1eca3d8d39d74c6baad6fe57ac864fc26" already present on machine
+25m         Normal    Started             pod/turanyom-web-b479bf48c-mwgjf        Started container web
+25m         Normal    Created             pod/turanyom-web-b479bf48c-mwgjf        Created container: web
+25m         Normal    SuccessfulDelete    replicaset/turanyom-worker-5c584fdbf4   Deleted pod: turanyom-worker-5c584fdbf4-2txpd
+25m         Normal    Killing             pod/turanyom-worker-5c584fdbf4-2txpd    Stopping container worker
+25m         Normal    ScalingReplicaSet   deployment/turanyom-worker              Scaled down replica set turanyom-worker-5c584fdbf4 from 1 to 0
+25m         Normal    Pulled              pod/turanyom-web-b479bf48c-9gr8v        Container image "turanyom:v0.1.1-e4ab07a1eca3d8d39d74c6baad6fe57ac864fc26" already present on machine
+25m         Normal    SuccessfulDelete    replicaset/turanyom-web-6cd5cfddc4      Deleted pod: turanyom-web-6cd5cfddc4-rbzjg
+25m         Normal    Created             pod/turanyom-web-b479bf48c-9gr8v        Created container: wait-for-database
+25m         Normal    Started             pod/turanyom-web-b479bf48c-9gr8v        Started container wait-for-database
+25m         Normal    ScalingReplicaSet   deployment/turanyom-web                 Scaled up replica set turanyom-web-b479bf48c from 1 to 2
+25m         Normal    SuccessfulCreate    replicaset/turanyom-web-b479bf48c       Created pod: turanyom-web-b479bf48c-9gr8v
+25m         Normal    Scheduled           pod/turanyom-web-b479bf48c-9gr8v        Successfully assigned turanyom-production-like/turanyom-web-b479bf48c-9gr8v to turanyom-devops-control-plane
+25m         Normal    ScalingReplicaSet   deployment/turanyom-web                 Scaled down replica set turanyom-web-6cd5cfddc4 from 2 to 1
+25m         Normal    Killing             pod/turanyom-web-6cd5cfddc4-rbzjg       Stopping container web
+25m         Normal    Created             pod/turanyom-web-b479bf48c-9gr8v        Created container: web
+25m         Normal    Pulled              pod/turanyom-web-b479bf48c-9gr8v        Container image "turanyom:v0.1.1-e4ab07a1eca3d8d39d74c6baad6fe57ac864fc26" already present on machine
+25m         Normal    Started             pod/turanyom-web-b479bf48c-9gr8v        Started container web
+25m         Normal    SuccessfulDelete    replicaset/turanyom-web-6cd5cfddc4      Deleted pod: turanyom-web-6cd5cfddc4-rd7zx
+25m         Normal    Killing             pod/turanyom-web-6cd5cfddc4-rd7zx       Stopping container web
+25m         Normal    ScalingReplicaSet   deployment/turanyom-web                 Scaled down replica set turanyom-web-6cd5cfddc4 from 1 to 0
+25m         Warning   Unhealthy           pod/turanyom-web-6cd5cfddc4-rd7zx       Readiness probe failed: Get "http://10.244.0.11:8080/readyz": read tcp 10.244.0.1:42532->10.244.0.11:8080: read: connection reset by peer
+22m         Normal    Scheduled           pod/turanyom-worker-5c584fdbf4-z5sjt    Successfully assigned turanyom-production-like/turanyom-worker-5c584fdbf4-z5sjt to turanyom-devops-control-plane
+22m         Normal    SuccessfulCreate    replicaset/turanyom-web-6cd5cfddc4      Created pod: turanyom-web-6cd5cfddc4-gb4vk
+22m         Normal    ScalingReplicaSet   deployment/turanyom-web                 Scaled up replica set turanyom-web-6cd5cfddc4 from 0 to 1
+22m         Normal    SuccessfulCreate    replicaset/turanyom-worker-5c584fdbf4   Created pod: turanyom-worker-5c584fdbf4-z5sjt
+22m         Normal    Scheduled           pod/turanyom-web-6cd5cfddc4-gb4vk       Successfully assigned turanyom-production-like/turanyom-web-6cd5cfddc4-gb4vk to turanyom-devops-control-plane
+22m         Normal    ScalingReplicaSet   deployment/turanyom-worker              Scaled up replica set turanyom-worker-5c584fdbf4 from 0 to 1
+22m         Normal    Started             pod/turanyom-worker-5c584fdbf4-z5sjt    Started container wait-for-database
+22m         Normal    Created             pod/turanyom-worker-5c584fdbf4-z5sjt    Created container: wait-for-database
+22m         Normal    Pulled              pod/turanyom-worker-5c584fdbf4-z5sjt    Container image "turanyom:v0.1.0-e21e06a9534140a5383a454014481c0b3c0fcf7e" already present on machine
+22m         Normal    Started             pod/turanyom-web-6cd5cfddc4-gb4vk       Started container wait-for-database
+22m         Normal    Created             pod/turanyom-web-6cd5cfddc4-gb4vk       Created container: wait-for-database
+22m         Normal    Pulled              pod/turanyom-web-6cd5cfddc4-gb4vk       Container image "turanyom:v0.1.0-e21e06a9534140a5383a454014481c0b3c0fcf7e" already present on machine
+22m         Normal    Pulled              pod/turanyom-web-6cd5cfddc4-gb4vk       Container image "turanyom:v0.1.0-e21e06a9534140a5383a454014481c0b3c0fcf7e" already present on machine
+22m         Normal    Started             pod/turanyom-web-6cd5cfddc4-gb4vk       Started container web
+22m         Normal    Created             pod/turanyom-web-6cd5cfddc4-gb4vk       Created container: web
+22m         Normal    Pulled              pod/turanyom-worker-5c584fdbf4-z5sjt    Container image "turanyom:v0.1.0-e21e06a9534140a5383a454014481c0b3c0fcf7e" already present on machine
+22m         Normal    Created             pod/turanyom-worker-5c584fdbf4-z5sjt    Created container: worker
+22m         Normal    Started             pod/turanyom-worker-5c584fdbf4-z5sjt    Started container worker
+22m         Normal    Killing             pod/turanyom-worker-5dfd54dc55-249gt    Stopping container worker
+22m         Normal    SuccessfulDelete    replicaset/turanyom-worker-5dfd54dc55   Deleted pod: turanyom-worker-5dfd54dc55-249gt
+22m         Normal    ScalingReplicaSet   deployment/turanyom-worker              Scaled down replica set turanyom-worker-5dfd54dc55 from 1 to 0
+22m         Normal    SuccessfulCreate    replicaset/turanyom-web-6cd5cfddc4      Created pod: turanyom-web-6cd5cfddc4-86ns8
+22m         Normal    ScalingReplicaSet   deployment/turanyom-web                 Scaled down replica set turanyom-web-b479bf48c from 2 to 1
+22m         Normal    Scheduled           pod/turanyom-web-6cd5cfddc4-86ns8       Successfully assigned turanyom-production-like/turanyom-web-6cd5cfddc4-86ns8 to turanyom-devops-control-plane
+22m         Normal    Killing             pod/turanyom-web-b479bf48c-9gr8v        Stopping container web
+22m         Normal    SuccessfulDelete    replicaset/turanyom-web-b479bf48c       Deleted pod: turanyom-web-b479bf48c-9gr8v
+22m         Normal    ScalingReplicaSet   deployment/turanyom-web                 Scaled up replica set turanyom-web-6cd5cfddc4 from 1 to 2
+22m         Normal    Pulled              pod/turanyom-web-6cd5cfddc4-86ns8       Container image "turanyom:v0.1.0-e21e06a9534140a5383a454014481c0b3c0fcf7e" already present on machine
+22m         Normal    Created             pod/turanyom-web-6cd5cfddc4-86ns8       Created container: wait-for-database
+22m         Normal    Started             pod/turanyom-web-6cd5cfddc4-86ns8       Started container wait-for-database
+22m         Normal    Pulled              pod/turanyom-web-6cd5cfddc4-86ns8       Container image "turanyom:v0.1.0-e21e06a9534140a5383a454014481c0b3c0fcf7e" already present on machine
+22m         Normal    Created             pod/turanyom-web-6cd5cfddc4-86ns8       Created container: web
+22m         Normal    Started             pod/turanyom-web-6cd5cfddc4-86ns8       Started container web
+22m         Normal    SuccessfulDelete    replicaset/turanyom-web-b479bf48c       Deleted pod: turanyom-web-b479bf48c-mwgjf
+22m         Normal    ScalingReplicaSet   deployment/turanyom-web                 Scaled down replica set turanyom-web-b479bf48c from 1 to 0
+22m         Normal    Killing             pod/turanyom-web-b479bf48c-mwgjf        Stopping container web
+22m         Warning   Unhealthy           pod/turanyom-web-b479bf48c-mwgjf        Readiness probe failed: Get "http://10.244.0.16:8080/readyz": read tcp 10.244.0.1:58340->10.244.0.16:8080: read: connection reset by peer
+Exit: 0

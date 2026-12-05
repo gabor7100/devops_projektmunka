@@ -1,0 +1,11 @@
+==> Linting /mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/deploy/chart
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+==> Linting /mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/deploy/chart
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+PASS Helm render: staging - kornyezet, artifact, Service, probe, PVC, secretRef
+PASS Helm render: production-like - kornyezet, artifact, Service, probe, PVC, secretRef
+PASS negative control: release nelkul a render megbukik

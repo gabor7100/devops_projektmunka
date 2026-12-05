@@ -28,7 +28,7 @@ def main():
                                   text=True, capture_output=True, check=True).stdout
         (output / (environment + '.yaml')).write_text(rendered)
         objects = [item for item in yaml.safe_load_all(rendered) if item]
-        assert len(objects) == 5
+        assert len(objects) == 6
         assert all(item['metadata']['namespace'] == namespace for item in objects)
         by_name = {(item['kind'], item['metadata']['name']): item for item in objects}
         for role, count in [('web', replicas), ('worker', 1)]:
@@ -50,6 +50,14 @@ def main():
         service = by_name['Service', 'turanyom-web']['spec']
         assert service['ports'][0] == {'name': 'http', 'port': 8080, 'targetPort': 'http', 'nodePort': nodeport}
         assert service['selector'] == by_name['Deployment', 'turanyom-web']['spec']['selector']['matchLabels']
+        worker_metrics = by_name['Service', 'turanyom-worker-metrics']['spec']
+        assert worker_metrics['type'] == 'ClusterIP'
+        assert worker_metrics['ports'] == [
+            {'name': 'metrics', 'port': 9091, 'targetPort': 9091, 'protocol': 'TCP'}
+        ]
+        assert worker_metrics['selector'] == by_name[
+            'Deployment', 'turanyom-worker'
+        ]['spec']['selector']['matchLabels']
         db = by_name['StatefulSet', 'turanyom-db']['spec']
         assert db['volumeClaimTemplates'][0]['spec']['accessModes'] == ['ReadWriteOnce']
         assert db['template']['spec']['containers'][0]['image'] == values['database']['image']
