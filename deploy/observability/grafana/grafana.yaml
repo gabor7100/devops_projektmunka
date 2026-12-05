@@ -252,6 +252,11 @@ spec:
         - name: provisioning
           configMap:
             name: grafana-provisioning
+            items:
+              - key: datasource.yaml
+                path: datasources/datasource.yaml
+              - key: dashboards.yaml
+                path: dashboards/dashboards.yaml
         - name: dashboard
           configMap:
             name: grafana-dashboard
