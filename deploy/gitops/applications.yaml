@@ -1,0 +1,51 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: turanyom-staging
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/gabor7100/devops_projektmunka.git
+    targetRevision: main
+    path: deploy/chart
+    helm:
+      releaseName: turanyom
+      valueFiles:
+        - ../environments/staging.json
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: turanyom-staging
+  syncPolicy:
+    automated:
+      enabled: true
+      selfHeal: true
+      prune: false
+    syncOptions:
+      - CreateNamespace=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: turanyom-production-like
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/gabor7100/devops_projektmunka.git
+    targetRevision: main
+    path: deploy/chart
+    helm:
+      releaseName: turanyom
+      valueFiles:
+        - ../environments/production-like.json
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: turanyom-production-like
+  syncPolicy:
+    automated:
+      enabled: true
+      selfHeal: true
+      prune: false
+    syncOptions:
+      - CreateNamespace=true
