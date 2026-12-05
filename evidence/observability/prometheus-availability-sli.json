@@ -1,0 +1,1 @@
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"environment":"staging"},"value":[1796511385.907,"1"]},{"metric":{"environment":"production-like"},"value":[1796511385.907,"1"]}]}}

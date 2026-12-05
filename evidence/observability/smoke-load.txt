@@ -1,0 +1,8 @@
+Defaulted container "worker" out of: worker, wait-for-database (init)
+{"check": "tura.gpx", "status": "PASS", "job_id": "c0235ad2-175e-4975-bde6-6cfe5b416c1b", "result": {"distance_km": 1.208, "elevation_complete": true, "elevation_gain_m": 50.0, "elevation_loss_m": 50.0, "elevation_points": 6, "max_elevation_m": 350.0, "min_elevation_m": 300.0, "name": "Mintatúra – erdei kör", "point_count": 6, "segment_count": 1, "source": "track", "warnings": ["A szintadat nyers GPS-adatok összege; a mérési zaj miatt eltérhet más alkalmazásoktól."]}, "error": null}
+{"check": "hibas.gpx", "status": "PASS", "job_id": "7850fdfc-86cf-4d6c-a7d8-206f07626a7a", "result": null, "error": "A koordináta a megengedett tartományon kívül esik."}
+PASS HTTP feltoltes, hatterfeldolgozas, letoltes es hibas fajl kezelese
+Defaulted container "worker" out of: worker, wait-for-database (init)
+{"check": "tura.gpx", "status": "PASS", "job_id": "dc148f7e-326d-411a-9967-1bd2af6f26d3", "result": {"distance_km": 1.208, "elevation_complete": true, "elevation_gain_m": 50.0, "elevation_loss_m": 50.0, "elevation_points": 6, "max_elevation_m": 350.0, "min_elevation_m": 300.0, "name": "Mintatúra – erdei kör", "point_count": 6, "segment_count": 1, "source": "track", "warnings": ["A szintadat nyers GPS-adatok összege; a mérési zaj miatt eltérhet más alkalmazásoktól."]}, "error": null}
+{"check": "hibas.gpx", "status": "PASS", "job_id": "ee10d156-2ad8-4d59-a7ad-af8792ec68bb", "result": null, "error": "A koordináta a megengedett tartományon kívül esik."}
+PASS HTTP feltoltes, hatterfeldolgozas, letoltes es hibas fajl kezelese

@@ -71,3 +71,26 @@ spec:
       prune: false
     syncOptions:
       - CreateNamespace=true
+---
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: turanyom-grafana
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/gabor7100/devops_projektmunka.git
+    targetRevision: main
+    path: deploy/observability/grafana
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: turanyom-observability
+  syncPolicy:
+    automated:
+      enabled: true
+      selfHeal: true
+      prune: false
+    syncOptions:
+      - CreateNamespace=true
