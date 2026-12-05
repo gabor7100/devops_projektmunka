@@ -5,10 +5,11 @@ ARG APP_VERSION=0.1.0
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 APP_VERSION=${APP_VERSION}
 WORKDIR /app
 COPY requirements.txt ./
-RUN python -m pip install --no-cache-dir --upgrade \
-      "pip==26.3" "setuptools==78.1.1" \
+RUN python -m pip install --no-cache-dir --upgrade "pip==26.3" \
     && python -m pip install --no-cache-dir -r requirements.txt \
-    && pip check \
+    && python -m pip uninstall --yes setuptools wheel \
+    && python -m pip check \
+    && python -m pip uninstall --yes pip \
     && addgroup -S -g 10001 student \
     && adduser -S -D -H -u 10001 -G student student
 COPY turanyom ./turanyom
