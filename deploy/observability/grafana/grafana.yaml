@@ -220,6 +220,13 @@ spec:
               path: /api/health
               port: http
             periodSeconds: 5
+          startupProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            periodSeconds: 10
+            failureThreshold: 30
+            timeoutSeconds: 5
           livenessProbe:
             httpGet:
               path: /api/health
@@ -262,7 +269,7 @@ spec:
             name: grafana-dashboard
         - name: data
           emptyDir:
-            sizeLimit: 256Mi
+            sizeLimit: 1Gi
         - name: tmp
           emptyDir:
             sizeLimit: 64Mi
