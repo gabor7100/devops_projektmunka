@@ -1,0 +1,13 @@
+NAME                       SYNC STATUS   HEALTH STATUS
+turanyom-production-like   Synced        Healthy
+turanyom-staging           Synced        Healthy
+NAME                      TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+turanyom-worker-metrics   ClusterIP   10.96.254.125   <none>        9091/TCP   6m47s
+NAME                      TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+turanyom-worker-metrics   ClusterIP   10.96.247.227   <none>        9091/TCP   8m37s
+Defaulted container "web" out of: web, wait-for-database (init)
+# HELP turanyom_jobs_total Committed processing outcomes
+# TYPE turanyom_jobs_total counter
+turanyom_jobs_total{status="done"} 4.0
+turanyom_jobs_total{status="failed"} 4.0
+turanyom_job_duration_seconds_count 8.0
