@@ -1,0 +1,28 @@
+diff --git a/deploy/environments/production-like.json b/deploy/environments/production-like.json
+index 643c979..273dc8f 100644
+--- a/deploy/environments/production-like.json
++++ b/deploy/environments/production-like.json
+@@ -3,16 +3,16 @@
+   "webReplicas": 2,
+   "workerReplicas": 1,
+   "nodePort": 30087,
+-  "releaseKey": "0.1.0-e21e06a95341-b7b2e7a8d604",
++  "releaseKey": "0.1.1-e4ab07a1eca3-ad9a6255a6d8",
+   "image": {
+-    "reference": "turanyom:v0.1.0-e21e06a9534140a5383a454014481c0b3c0fcf7e",
+-    "id": "sha256:b7b2e7a8d6049141ec4a2a335c425cd1bd86648c95a45017ec8c35f1123f2bf9",
+-    "version": "0.1.0"
++    "reference": "turanyom:v0.1.1-e4ab07a1eca3d8d39d74c6baad6fe57ac864fc26",
++    "id": "sha256:ad9a6255a6d863012f65117a5683eb7ad2eec9993eb205a1b9e933bec84f0a83",
++    "version": "0.1.1"
+   },
+   "release": {
+-    "sourceCommit": "e21e06a9534140a5383a454014481c0b3c0fcf7e",
+-    "workflow": "https://github.com/gabor7100/devops_projektmunka/actions/runs/47545857022",
+-    "archiveSha256": "047d06bf74ede896270a9b0ea02edd833cfbfe65e4cfc3953845e3311a63d888"
++    "sourceCommit": "e4ab07a1eca3d8d39d74c6baad6fe57ac864fc26",
++    "workflow": "https://github.com/gabor7100/devops_projektmunka/actions/runs/47553248392",
++    "archiveSha256": "ad31698996ac0024f7070ddbe6d9351c5d97d741a0727987c2331ace1a5fa836"
+   },
+   "database": {
+     "image": "postgres@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d"

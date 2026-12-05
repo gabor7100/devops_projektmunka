@@ -1,0 +1,103 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "annotations": {
+          "meta.helm.sh/release-name": "turanyom",
+          "meta.helm.sh/release-namespace": "turanyom-production-like"
+        },
+        "creationTimestamp": "2026-12-05T17:52:30Z",
+        "labels": {
+          "app.kubernetes.io/managed-by": "Helm"
+        },
+        "name": "turanyom-db",
+        "namespace": "turanyom-production-like",
+        "resourceVersion": "864",
+        "uid": "46052f36-d7d3-4a99-8458-312eb831ac82"
+      },
+      "spec": {
+        "clusterIP": "None",
+        "clusterIPs": [
+          "None"
+        ],
+        "internalTrafficPolicy": "Cluster",
+        "ipFamilies": [
+          "IPv4"
+        ],
+        "ipFamilyPolicy": "SingleStack",
+        "ports": [
+          {
+            "name": "postgres",
+            "port": 5432,
+            "protocol": "TCP",
+            "targetPort": 5432
+          }
+        ],
+        "selector": {
+          "app.kubernetes.io/component": "db",
+          "app.kubernetes.io/instance": "turanyom"
+        },
+        "sessionAffinity": "None",
+        "type": "ClusterIP"
+      },
+      "status": {
+        "loadBalancer": {}
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "annotations": {
+          "meta.helm.sh/release-name": "turanyom",
+          "meta.helm.sh/release-namespace": "turanyom-production-like"
+        },
+        "creationTimestamp": "2026-12-05T17:52:30Z",
+        "labels": {
+          "app.kubernetes.io/managed-by": "Helm"
+        },
+        "name": "turanyom-web",
+        "namespace": "turanyom-production-like",
+        "resourceVersion": "869",
+        "uid": "3e4d8b75-8e70-4adf-a056-c9008fc1c35c"
+      },
+      "spec": {
+        "clusterIP": "10.96.48.158",
+        "clusterIPs": [
+          "10.96.48.158"
+        ],
+        "externalTrafficPolicy": "Cluster",
+        "internalTrafficPolicy": "Cluster",
+        "ipFamilies": [
+          "IPv4"
+        ],
+        "ipFamilyPolicy": "SingleStack",
+        "ports": [
+          {
+            "name": "http",
+            "nodePort": 30087,
+            "port": 8080,
+            "protocol": "TCP",
+            "targetPort": "http"
+          }
+        ],
+        "selector": {
+          "app.kubernetes.io/component": "web",
+          "app.kubernetes.io/instance": "turanyom"
+        },
+        "sessionAffinity": "None",
+        "type": "NodePort"
+      },
+      "status": {
+        "loadBalancer": {}
+      }
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

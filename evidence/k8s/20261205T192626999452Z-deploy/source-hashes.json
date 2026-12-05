@@ -1,0 +1,19 @@
+{
+  "deploy/kind.yaml": "aa3510b1228dfea6b0f517e2146db426ff3aa68cb7e772892e7d9874ce858785",
+  "deploy/tools.json": "6df96c034800a7b3b73ab8b665d6395debce79c2de5c7f2c9f5764fbf7ee9909",
+  "deploy/chart/Chart.yaml": "17277c54001b242f1bb64d9640b816aacee0d9b65d1e5e031cc1ae724f28b0ef",
+  "deploy/chart/values.yaml": "3a6e1ecdd4502725e24cda81d84890ed607c907764e7eecb4ac4ebf95f9b066b",
+  "deploy/chart/templates/application.yaml": "3ab9593f6683709da5e466844da1ab6682e6e4818a42ae568425158cf95d89b5",
+  "deploy/chart/templates/database.yaml": "d8674f65887d2309179304490bf8d204a8d122b8b826ce4bc1e75f4b8eb5b0db",
+  "deploy/environments/production-like.json": "b888402abf64c537c8edbb00dba62f73e817524b3c361123f0fd09145b7f024b",
+  "deploy/environments/staging.json": "f98e60bfa0849928db8e44de7bdefad53a73699df91f24ded4bc619ac7f8661a",
+  "deploy/releases/0.1.0-e21e06a95341-b7b2e7a8d604.json": "89d78ff66d95fe926d3e8ba0d5cfb3d60677f32eb6894cef821083a575858fd9",
+  "deploy/releases/0.1.1-e4ab07a1eca3-ad9a6255a6d8.json": "f766f847ad72da8ef7da43024a37c92a7337a49f6c0ac66eba7d5142158aebaf",
+  "deploy/releases/README.md": "c0cd5b5fb965947a46ec3caec69c243f12bfb0d620f5f97ab2ee28362146710c",
+  "scripts/check_chart.py": "d6ec2d1003f257f9912ed0ea7ad6caefc0f4a290b0ea837df114d096a64d2886",
+  "scripts/image_identity.py": "2100144fc8bc2afaed527ab52de3137419ec4445e0ae601d66f62140707de33a",
+  "scripts/install_tools.py": "646ccb71a6b705c7f9ec5c4c3a088a89c017cd15bf344b3fc0d1f3ffd55b1cab",
+  "scripts/k8s.py": "72dc322c559074a3a4db7bc216cd0bdabd5e0ef8b661bafd6c02f4fbfbdac44c",
+  "scripts/release_checks.py": "a8e60da9727b1157eb4f3ec6d46d7e92977085513338e62532476e308fbc185f",
+  "scripts/smoke.py": "c449ab00d3baa147aa3b91adf14b0b684b027c34e2f9fca15bb97bcef006fc04"
+}

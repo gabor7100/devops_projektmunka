@@ -1,0 +1,29 @@
+{
+  "pvc_uid": "c6089748-c262-42f3-b23e-543a9543eed8",
+  "volume": "pvc-c6089748-c262-42f3-b23e-543a9543eed8",
+  "track": {
+    "created_at": "2026-12-05T17:52:52.344961+00:00",
+    "error": null,
+    "filename": "tura.gpx",
+    "finished_at": "2026-12-05T17:52:52.379794+00:00",
+    "id": "c759eaaf-e896-4895-902c-e5d72140ae40",
+    "result": {
+      "distance_km": 1.208,
+      "elevation_complete": true,
+      "elevation_gain_m": 50.0,
+      "elevation_loss_m": 50.0,
+      "elevation_points": 6,
+      "max_elevation_m": 350.0,
+      "min_elevation_m": 300.0,
+      "name": "Mintatúra – erdei kör",
+      "point_count": 6,
+      "segment_count": 1,
+      "source": "track",
+      "warnings": [
+        "A szintadat nyers GPS-adatok összege; a mérési zaj miatt eltérhet más alkalmazásoktól."
+      ]
+    },
+    "sha256": "d5a66ca3ceeeb0cde139847e6d3a894ce3b3c6409a39d3ad7fc6bd5e69c1482e",
+    "status": "done"
+  }
+}

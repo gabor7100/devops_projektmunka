@@ -1,0 +1,15 @@
++ git rev-parse HEAD
+e4ab07a1eca3d8d39d74c6baad6fe57ac864fc26
+Exit: 0
++ git diff -- deploy scripts/k8s.py scripts/install_tools.py
+Exit: 0
++ docker info --format '{{.Architecture}}'
+x86_64
+Exit: 0
++ docker image ls --quiet --no-trunc turanyom:v0.1.1-e4ab07a1eca3d8d39d74c6baad6fe57ac864fc26
+Exit: 0
++ docker load -i '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/release-input/0.1.1/turanyom-image.tar.gz'
+Loaded image: turanyom:v0.1.1-e4ab07a1eca3d8d39d74c6baad6fe57ac864fc26
+Exit: 0
++ docker image save --output /tmp/turanyom-image-check-k3onav4i/image.tar turanyom:v0.1.1-e4ab07a1eca3d8d39d74c6baad6fe57ac864fc26
+Exit: 0

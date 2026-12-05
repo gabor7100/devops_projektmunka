@@ -1,0 +1,9 @@
+{
+  "time_utc": "20261205T192718314060Z",
+  "command": {
+    "command": "compare"
+  },
+  "source_commit": "e4ab07a1eca3d8d39d74c6baad6fe57ac864fc26",
+  "exit_code": 0,
+  "error": null
+}

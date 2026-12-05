@@ -1,0 +1,85 @@
+[
+    {
+        "Id": "sha256:3dd400adbe75cdf6bd75218f4174db7ec9ae29584744f69f6ea57082c57693e1",
+        "RepoTags": [
+            "turanyom:v0.1.1-e4ab07a1eca3d8d39d74c6baad6fe57ac864fc26"
+        ],
+        "RepoDigests": [
+            "turanyom@sha256:3dd400adbe75cdf6bd75218f4174db7ec9ae29584744f69f6ea57082c57693e1"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-05T18:23:41.954867949Z",
+        "Config": {
+            "User": "10001:10001",
+            "ExposedPorts": {
+                "8080/tcp": {}
+            },
+            "Env": [
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+                "PYTHON_VERSION=3.12.16",
+                "PYTHON_SHA256=b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c",
+                "PYTHONDONTWRITEBYTECODE=1",
+                "PYTHONUNBUFFERED=1",
+                "APP_VERSION=0.1.1"
+            ],
+            "Cmd": [
+                "gunicorn",
+                "--bind",
+                "0.0.0.0:8080",
+                "--workers",
+                "1",
+                "--threads",
+                "4",
+                "--timeout",
+                "30",
+                "--worker-tmp-dir",
+                "/tmp",
+                "turanyom.web:create_app()"
+            ],
+            "WorkingDir": "/app",
+            "Labels": {
+                "org.opencontainers.image.revision": "e4ab07a1eca3d8d39d74c6baad6fe57ac864fc26",
+                "org.opencontainers.image.source": "https://github.com/gabor7100/devops_projektmunka",
+                "org.opencontainers.image.version": "0.1.1"
+            },
+            "ArgsEscaped": true
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 29238709,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064",
+                "sha256:d6c38381cc85b3dfb2dc52f4ad75386f844a220358291e69c060b0c6bda7f493",
+                "sha256:c55c05421254604f61c029616b7e7f3de8d875d262a12f30ead74640bc93398a",
+                "sha256:33245a72efc0b5e9c6338ed25da088588bda96f70b9a58e02de970f1a72a55a4",
+                "sha256:21355f8f4a4f481446d00a4f76ecab54ad7aaa8c8ff3f3d2e274df7f8219957f",
+                "sha256:ed330f50955ec49b6a7420f5f95d45315d567849facab6b339c123314b6a9a76",
+                "sha256:b1e0d245086c8f9ae96cf194008ae3da06c0ecc1b2bf2cad874ed091f470211d",
+                "sha256:b665128ef81be5cc10b103a71c1f941bea45d587ac8b4a723a964e8d196f611c",
+                "sha256:6f100ac30b43cf871488d112728b52b63c14bcfb1f0d2be7f26d1b8e46bebccc",
+                "sha256:b776e4c55f3f7e7991debe3e00ce133ab06c7e55923201e7d3a6129a491dc4f8",
+                "sha256:532f3ebde0a95d8d3ce09b3b181931e72a3e70ccf82fc5943e9591b9fc6ca21f"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-05T18:23:42.957951856Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:3dd400adbe75cdf6bd75218f4174db7ec9ae29584744f69f6ea57082c57693e1",
+            "size": 856
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "p5hr4aktfumx3tfh2d92qlr3b",
+                    "CreatedAt": "2026-12-05T18:23:43.216340966Z"
+                }
+            ]
+        }
+    }
+]

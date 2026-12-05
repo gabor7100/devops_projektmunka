@@ -1,0 +1,10 @@
+{
+  "time_utc": "20261205T182101075332Z",
+  "command": {
+    "command": "import",
+    "directory": ".local/release-input/0.1.1"
+  },
+  "source_commit": "e4ab07a1eca3d8d39d74c6baad6fe57ac864fc26",
+  "exit_code": 1,
+  "error": "[Errno 2] No such file or directory: '.local/release-input/0.1.1/metadata.json'"
+}

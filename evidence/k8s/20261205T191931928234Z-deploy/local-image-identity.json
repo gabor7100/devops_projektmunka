@@ -1,0 +1,10 @@
+{
+  "image_id": "sha256:ad9a6255a6d863012f65117a5683eb7ad2eec9993eb205a1b9e933bec84f0a83",
+  "platform": "linux/amd64",
+  "config_file": "blobs/sha256/ad9a6255a6d863012f65117a5683eb7ad2eec9993eb205a1b9e933bec84f0a83",
+  "labels": {
+    "org.opencontainers.image.revision": "e4ab07a1eca3d8d39d74c6baad6fe57ac864fc26",
+    "org.opencontainers.image.source": "https://github.com/gabor7100/devops_projektmunka",
+    "org.opencontainers.image.version": "0.1.1"
+  }
+}

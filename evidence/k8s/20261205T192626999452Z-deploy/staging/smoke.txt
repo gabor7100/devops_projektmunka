@@ -1,0 +1,3 @@
+{"check": "tura.gpx", "status": "PASS", "job_id": "30eec6af-a7bd-4051-b336-68be1e2ae167", "result": {"distance_km": 1.208, "elevation_complete": true, "elevation_gain_m": 50.0, "elevation_loss_m": 50.0, "elevation_points": 6, "max_elevation_m": 350.0, "min_elevation_m": 300.0, "name": "Mintatúra – erdei kör", "point_count": 6, "segment_count": 1, "source": "track", "warnings": ["A szintadat nyers GPS-adatok összege; a mérési zaj miatt eltérhet más alkalmazásoktól."]}, "error": null}
+{"check": "hibas.gpx", "status": "PASS", "job_id": "2a8325d8-1f92-4b02-ac69-0c2d8226353a", "result": null, "error": "A koordináta a megengedett tartományon kívül esik."}
+PASS HTTP feltoltes, hatterfeldolgozas, letoltes es hibas fajl kezelese

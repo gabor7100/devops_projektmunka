@@ -1,0 +1,11 @@
+{
+  "time_utc": "20261205T192849948791Z",
+  "command": {
+    "command": "deploy",
+    "environment": "staging",
+    "release_key": "0.1.0-e21e06a95341-b7b2e7a8d604"
+  },
+  "source_commit": "e4ab07a1eca3d8d39d74c6baad6fe57ac864fc26",
+  "exit_code": 0,
+  "error": null
+}
