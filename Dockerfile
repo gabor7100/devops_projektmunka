@@ -5,8 +5,11 @@ ARG APP_VERSION=0.1.0
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 APP_VERSION=${APP_VERSION}
 WORKDIR /app
 COPY requirements.txt ./
-RUN pip install --no-cache-dir -r requirements.txt && pip check \
-    && addgroup -S -g 10001 student && adduser -S -D -H -u 10001 -G student student
+RUN python -m pip install --no-cache-dir --upgrade "pip==26.3" \
+    && python -m pip install --no-cache-dir -r requirements.txt \
+    && pip check \
+    && addgroup -S -g 10001 student \
+    && adduser -S -D -H -u 10001 -G student student
 COPY turanyom ./turanyom
 COPY scripts ./scripts
 COPY samples ./samples
