@@ -1,0 +1,10 @@
+{
+  "time_utc": "20261205T172951502464Z",
+  "command": {
+    "command": "import",
+    "directory": ".local/release-input/0.1.0"
+  },
+  "source_commit": "e21e06a9534140a5383a454014481c0b3c0fcf7e",
+  "exit_code": 0,
+  "error": null
+}

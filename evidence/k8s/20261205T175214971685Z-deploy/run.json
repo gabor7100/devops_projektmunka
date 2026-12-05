@@ -1,0 +1,11 @@
+{
+  "time_utc": "20261205T175214971685Z",
+  "command": {
+    "command": "deploy",
+    "environment": "production-like",
+    "release_key": null
+  },
+  "source_commit": "e21e06a9534140a5383a454014481c0b3c0fcf7e",
+  "exit_code": 0,
+  "error": null
+}

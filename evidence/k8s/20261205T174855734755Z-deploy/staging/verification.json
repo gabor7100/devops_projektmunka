@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "environment": "staging",
+  "releaseKey": "0.1.0-e21e06a95341-b7b2e7a8d604",
+  "image_id": "sha256:b7b2e7a8d6049141ec4a2a335c425cd1bd86648c95a45017ec8c35f1123f2bf9",
+  "source_commit": "e21e06a9534140a5383a454014481c0b3c0fcf7e",
+  "health": {
+    "status": "alive",
+    "version": "0.1.0"
+  },
+  "pvc_uid": "fbee83ea-7086-42b6-a06a-08ea44767e93",
+  "volume": "pvc-fbee83ea-7086-42b6-a06a-08ea44767e93",
+  "persistent_record_check": "initialized"
+}

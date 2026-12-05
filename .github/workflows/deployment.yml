@@ -1,0 +1,24 @@
+name: Deployment configuration
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  chart:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-deploy.txt
+      - run: python scripts/install_tools.py --only helm
+      - run: python scripts/check_chart.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: helm-render-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .local/chart-check/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 30

@@ -1,0 +1,2 @@
+# Csak a Helm render szerkezeti ellenorzesehez; nem az alkalmazas fuggosege.
+PyYAML==6.0.4

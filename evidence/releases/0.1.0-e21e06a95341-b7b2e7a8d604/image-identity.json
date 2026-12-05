@@ -1,0 +1,11 @@
+{
+  "image_id": "sha256:b7b2e7a8d6049141ec4a2a335c425cd1bd86648c95a45017ec8c35f1123f2bf9",
+  "platform": "linux/amd64",
+  "config_file": "blobs/sha256/b7b2e7a8d6049141ec4a2a335c425cd1bd86648c95a45017ec8c35f1123f2bf9",
+  "labels": {
+    "org.opencontainers.image.revision": "e21e06a9534140a5383a454014481c0b3c0fcf7e",
+    "org.opencontainers.image.source": "https://github.com/gabor7100/devops_projektmunka",
+    "org.opencontainers.image.version": "0.1.0"
+  },
+  "docker_image_id": "sha256:aec652499e0bc839bc04e7f40c51b368a4d37f27ae685cf111b4645e800ce1f8"
+}

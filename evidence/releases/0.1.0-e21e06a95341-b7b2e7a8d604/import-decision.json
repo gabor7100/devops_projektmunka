@@ -1,0 +1,11 @@
+{
+  "status": "PASS_AUTOMATED",
+  "manual_review_required": true,
+  "image_id": "sha256:b7b2e7a8d6049141ec4a2a335c425cd1bd86648c95a45017ec8c35f1123f2bf9",
+  "counts": {},
+  "blocked_count": 0,
+  "blocking_findings": [],
+  "sbom_components": 53,
+  "python_packages": 14,
+  "limits": "Known vulnerabilities at scan time; does not establish that the image is risk-free."
+}

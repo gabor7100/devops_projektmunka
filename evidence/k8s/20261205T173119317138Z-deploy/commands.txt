@@ -1,0 +1,5 @@
++ git rev-parse HEAD
+e21e06a9534140a5383a454014481c0b3c0fcf7e
+Exit: 0
++ git diff -- deploy scripts/k8s.py scripts/install_tools.py
+Exit: 0

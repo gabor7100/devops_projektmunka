@@ -1,0 +1,14 @@
+environment: staging
+webReplicas: 1
+workerReplicas: 1
+nodePort: 30086
+image:
+  reference: ""
+  id: ""
+  version: ""
+release:
+  sourceCommit: ""
+  workflow: ""
+database:
+  image: ""
+  storage: 1Gi

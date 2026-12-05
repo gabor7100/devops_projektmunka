@@ -1,0 +1,121 @@
+{{- $image := required "Import a verified release: image.reference is required" .Values.image.reference -}}
+{{- range $role := list "web" "worker" }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $.Release.Name }}-{{ $role }}
+  namespace: {{ $.Release.Namespace }}
+  labels:
+    app.kubernetes.io/instance: {{ $.Release.Name }}
+    app.kubernetes.io/component: {{ $role }}
+spec:
+  replicas: {{ if eq $role "web" }}{{ $.Values.webReplicas }}{{ else }}{{ $.Values.workerReplicas }}{{ end }}
+  revisionHistoryLimit: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxSurge: 1, maxUnavailable: 0}
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: {{ $.Release.Name }}
+      app.kubernetes.io/component: {{ $role }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: {{ $.Release.Name }}
+        app.kubernetes.io/component: {{ $role }}
+      annotations:
+        turanyom/source-commit: {{ $.Values.release.sourceCommit | quote }}
+        turanyom/image-id: {{ $.Values.image.id | quote }}
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      initContainers:
+        - name: wait-for-database
+          image: {{ $image | quote }}
+          imagePullPolicy: Never
+          command: [python, -c]
+          args:
+            - |
+              import os, time, psycopg
+              for attempt in range(60):
+                  try:
+                      with psycopg.connect(os.environ['DATABASE_URL'], connect_timeout=2):
+                          break
+                  except psycopg.Error:
+                      time.sleep(2)
+              else:
+                  raise SystemExit('Database did not become available')
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef: {name: turanyom-db-auth, key: DATABASE_URL}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 25m, memory: 32Mi}
+            limits: {cpu: 250m, memory: 128Mi}
+      containers:
+        - name: {{ $role }}
+          image: {{ $image | quote }}
+          imagePullPolicy: Never
+          {{- if eq $role "worker" }}
+          command: [python, -m, turanyom.worker]
+          {{- end }}
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef: {name: turanyom-db-auth, key: DATABASE_URL}
+          ports:
+            - name: http
+              containerPort: {{ if eq $role "web" }}8080{{ else }}9091{{ end }}
+          {{- if eq $role "web" }}
+          startupProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 2
+            failureThreshold: 60
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 10
+          readinessProbe:
+            httpGet: {path: /readyz, port: http}
+            periodSeconds: 3
+            timeoutSeconds: 4
+          {{- end }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {cpu: 500m, memory: 256Mi}
+          volumeMounts:
+            - {name: scratch, mountPath: /tmp}
+      volumes:
+        - name: scratch
+          emptyDir: {sizeLimit: 32Mi}
+{{- end }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-web
+  namespace: {{ .Release.Namespace }}
+spec:
+  type: NodePort
+  selector:
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/component: web
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+      nodePort: {{ .Values.nodePort }}

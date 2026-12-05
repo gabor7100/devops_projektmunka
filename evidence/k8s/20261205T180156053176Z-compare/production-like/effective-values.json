@@ -1,0 +1,20 @@
+{
+  "environment": "production-like",
+  "webReplicas": 2,
+  "workerReplicas": 1,
+  "nodePort": 30087,
+  "releaseKey": "0.1.0-e21e06a95341-b7b2e7a8d604",
+  "image": {
+    "reference": "turanyom:v0.1.0-e21e06a9534140a5383a454014481c0b3c0fcf7e",
+    "id": "sha256:b7b2e7a8d6049141ec4a2a335c425cd1bd86648c95a45017ec8c35f1123f2bf9",
+    "version": "0.1.0"
+  },
+  "release": {
+    "sourceCommit": "e21e06a9534140a5383a454014481c0b3c0fcf7e",
+    "workflow": "https://github.com/gabor7100/devops_projektmunka/actions/runs/47545857022",
+    "archiveSha256": "047d06bf74ede896270a9b0ea02edd833cfbfe65e4cfc3953845e3311a63d888"
+  },
+  "database": {
+    "image": "postgres@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d"
+  }
+}

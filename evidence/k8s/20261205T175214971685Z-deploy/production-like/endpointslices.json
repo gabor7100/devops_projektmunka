@@ -1,0 +1,144 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "addressType": "IPv4",
+      "apiVersion": "discovery.k8s.io/v1",
+      "endpoints": [
+        {
+          "addresses": [
+            "10.244.0.13"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "hostname": "turanyom-db-0",
+          "nodeName": "turanyom-devops-control-plane",
+          "targetRef": {
+            "kind": "Pod",
+            "name": "turanyom-db-0",
+            "namespace": "turanyom-production-like",
+            "uid": "20b5db42-4750-46ef-8a4b-08a6ce0c0298"
+          }
+        }
+      ],
+      "kind": "EndpointSlice",
+      "metadata": {
+        "annotations": {
+          "endpoints.kubernetes.io/last-change-trigger-time": "2026-12-05T17:52:38Z"
+        },
+        "creationTimestamp": "2026-12-05T17:52:30Z",
+        "generateName": "turanyom-db-",
+        "generation": 3,
+        "labels": {
+          "app.kubernetes.io/managed-by": "Helm",
+          "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+          "kubernetes.io/service-name": "turanyom-db",
+          "service.kubernetes.io/headless": ""
+        },
+        "name": "turanyom-db-p484q",
+        "namespace": "turanyom-production-like",
+        "ownerReferences": [
+          {
+            "apiVersion": "v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Service",
+            "name": "turanyom-db",
+            "uid": "46052f36-d7d3-4a99-8458-312eb831ac82"
+          }
+        ],
+        "resourceVersion": "970",
+        "uid": "6213263f-5cce-46e2-8b2b-5ff2c0dbd7f4"
+      },
+      "ports": [
+        {
+          "name": "postgres",
+          "port": 5432,
+          "protocol": "TCP"
+        }
+      ]
+    },
+    {
+      "addressType": "IPv4",
+      "apiVersion": "discovery.k8s.io/v1",
+      "endpoints": [
+        {
+          "addresses": [
+            "10.244.0.11"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "nodeName": "turanyom-devops-control-plane",
+          "targetRef": {
+            "kind": "Pod",
+            "name": "turanyom-web-6cd5cfddc4-rd7zx",
+            "namespace": "turanyom-production-like",
+            "uid": "ac2c0d3f-fc64-48ab-9fb2-d299e6a5ea78"
+          }
+        },
+        {
+          "addresses": [
+            "10.244.0.9"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "nodeName": "turanyom-devops-control-plane",
+          "targetRef": {
+            "kind": "Pod",
+            "name": "turanyom-web-6cd5cfddc4-rbzjg",
+            "namespace": "turanyom-production-like",
+            "uid": "1f7ea50a-a9c6-428f-9804-b0c2671ec7e1"
+          }
+        }
+      ],
+      "kind": "EndpointSlice",
+      "metadata": {
+        "annotations": {
+          "endpoints.kubernetes.io/last-change-trigger-time": "2026-12-05T17:52:45Z"
+        },
+        "creationTimestamp": "2026-12-05T17:52:30Z",
+        "generateName": "turanyom-web-",
+        "generation": 5,
+        "labels": {
+          "app.kubernetes.io/managed-by": "Helm",
+          "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+          "kubernetes.io/service-name": "turanyom-web"
+        },
+        "name": "turanyom-web-kzhnc",
+        "namespace": "turanyom-production-like",
+        "ownerReferences": [
+          {
+            "apiVersion": "v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Service",
+            "name": "turanyom-web",
+            "uid": "3e4d8b75-8e70-4adf-a056-c9008fc1c35c"
+          }
+        ],
+        "resourceVersion": "1006",
+        "uid": "a5a20788-523b-498c-b6e3-221b09d01ba5"
+      },
+      "ports": [
+        {
+          "name": "http",
+          "port": 8080,
+          "protocol": "TCP"
+        }
+      ]
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

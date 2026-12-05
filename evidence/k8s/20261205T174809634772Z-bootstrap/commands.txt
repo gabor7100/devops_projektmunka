@@ -1,0 +1,80 @@
++ git rev-parse HEAD
+e21e06a9534140a5383a454014481c0b3c0fcf7e
+Exit: 0
++ git diff -- deploy scripts/k8s.py scripts/install_tools.py
+Exit: 0
++ docker info --format '{{.ID}}'
+07bb9784-715c-42fa-b3e7-a8235fe4c6ab
+Exit: 0
++ '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/bin/kind' get clusters
+devops-c4
+using docker due to KIND_EXPERIMENTAL_PROVIDER
+Exit: 0
++ '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/bin/kind' create cluster --name turanyom-devops --config '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/deploy/kind.yaml' --image kindest/node:v1.34.11@sha256:44e222ee2132dab25ff87301682f89eb82c7880ea3a1bf543bfe9708fd08d67d --kubeconfig '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/k8s/kubeconfig' --wait 180s
+using docker due to KIND_EXPERIMENTAL_PROVIDER
+Creating cluster "turanyom-devops" ...
+ • Ensuring node image (kindest/node:v1.34.11) 🖼️  ...
+ ✓ Ensuring node image (kindest/node:v1.34.11) 🖼️
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Waiting ≤ 3m0s for control-plane = Ready ⏳  ...
+ ✓ Waiting ≤ 3m0s for control-plane = Ready ⏳
+ • Ready after 15s 💚
+Set kubectl context to "kind-turanyom-devops"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-turanyom-devops --kubeconfig '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/k8s/kubeconfig'
+
+Have a nice day! 👋
+Exit: 0
++ docker inspect turanyom-devops-control-plane --format '{{.Id}}'
+62742d665388865bd330e515efef2c7e8179ee1bad49c0efccab4ad7a8e2caf6
+Exit: 0
++ docker version --format '{{.Server.Version}}'
+29.9.3
+Exit: 0
++ '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/bin/kind' version
+kind v0.33.0 go1.26.7 linux/amd64
+Exit: 0
++ '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/bin/helm' version --short
+v4.3.0+gbec5b06
+Exit: 0
++ '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/bin/kubectl' --kubeconfig '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/k8s/kubeconfig' --context kind-turanyom-devops version -o json
+{
+  "clientVersion": {
+    "major": "1",
+    "minor": "34",
+    "gitVersion": "v1.34.11",
+    "gitCommit": "3a634765b787dd069f7f714fa77d767cb7d43795",
+    "gitTreeState": "clean",
+    "buildDate": "2026-08-20T15:18:33Z",
+    "goVersion": "go1.26.5",
+    "compiler": "gc",
+    "platform": "linux/amd64"
+  },
+  "kustomizeVersion": "v5.7.1",
+  "serverVersion": {
+    "major": "1",
+    "minor": "34",
+    "emulationMajor": "1",
+    "emulationMinor": "34",
+    "minCompatibilityMajor": "1",
+    "minCompatibilityMinor": "33",
+    "gitVersion": "v1.34.11",
+    "gitCommit": "3a634765b787dd069f7f714fa77d767cb7d43795",
+    "gitTreeState": "clean",
+    "buildDate": "2026-08-20T15:15:37Z",
+    "goVersion": "go1.26.5",
+    "compiler": "gc",
+    "platform": "linux/amd64"
+  }
+}
+Exit: 0

@@ -1,0 +1,6 @@
+{
+  "description": "A kiadasjeloltben HIGH vagy CRITICAL serulekenyseg nem maradhat. A teljes scan megorzendo.",
+  "blocked_severities": ["HIGH", "CRITICAL"],
+  "required_python_packages": ["flask", "gunicorn", "psycopg", "defusedxml"],
+  "manual_review_required": true
+}

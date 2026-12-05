@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "same_image_id": "sha256:b7b2e7a8d6049141ec4a2a335c425cd1bd86648c95a45017ec8c35f1123f2bf9",
+  "separate_volumes": true,
+  "cross_environment_lookup": 404
+}

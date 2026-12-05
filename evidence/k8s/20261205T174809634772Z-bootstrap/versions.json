@@ -1,0 +1,60 @@
+{
+  "docker": "29.9.3",
+  "kind": "kind v0.33.0 go1.26.7 linux/amd64",
+  "helm": "v4.3.0+gbec5b06",
+  "kubernetes": {
+    "clientVersion": {
+      "major": "1",
+      "minor": "34",
+      "gitVersion": "v1.34.11",
+      "gitCommit": "3a634765b787dd069f7f714fa77d767cb7d43795",
+      "gitTreeState": "clean",
+      "buildDate": "2026-08-20T15:18:33Z",
+      "goVersion": "go1.26.5",
+      "compiler": "gc",
+      "platform": "linux/amd64"
+    },
+    "kustomizeVersion": "v5.7.1",
+    "serverVersion": {
+      "major": "1",
+      "minor": "34",
+      "emulationMajor": "1",
+      "emulationMinor": "34",
+      "minCompatibilityMajor": "1",
+      "minCompatibilityMinor": "33",
+      "gitVersion": "v1.34.11",
+      "gitCommit": "3a634765b787dd069f7f714fa77d767cb7d43795",
+      "gitTreeState": "clean",
+      "buildDate": "2026-08-20T15:15:37Z",
+      "goVersion": "go1.26.5",
+      "compiler": "gc",
+      "platform": "linux/amd64"
+    }
+  },
+  "tools": {
+    "kind": "v0.33.0",
+    "kubectl": "v1.34.11",
+    "helm": "v4.3.0",
+    "node_image": "kindest/node:v1.34.11@sha256:44e222ee2132dab25ff87301682f89eb82c7880ea3a1bf543bfe9708fd08d67d"
+  },
+  "verified_downloads": {
+    "kind": {
+      "version": "v0.33.0",
+      "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.33.0/kind-linux-amd64",
+      "download_sha256": "aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d",
+      "binary_sha256": "aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d"
+    },
+    "kubectl": {
+      "version": "v1.34.11",
+      "url": "https://dl.k8s.io/release/v1.34.11/bin/linux/amd64/kubectl",
+      "download_sha256": "8efbb9435132a190920eb65a47a8c1ecf755ad85ab57a600c9bedbab460bb7a8",
+      "binary_sha256": "8efbb9435132a190920eb65a47a8c1ecf755ad85ab57a600c9bedbab460bb7a8"
+    },
+    "helm": {
+      "version": "v4.3.0",
+      "url": "https://get.helm.sh/helm-v4.3.0-linux-amd64.tar.gz",
+      "download_sha256": "86584a54def73570558f66f5111cc53dfed56689637ae32c1201205d494f54fb",
+      "binary_sha256": "57ce7fc4ea77b28ee6fa91ae071abcade74d3f524e80c9decff5877a5ac8eda4"
+    }
+  }
+}
