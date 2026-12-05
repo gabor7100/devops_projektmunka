@@ -1,0 +1,10 @@
+{
+  "time_utc": "20261205T204206747282Z",
+  "command": {
+    "command": "verify",
+    "environment": "staging"
+  },
+  "source_commit": "34f37bba7a2628d60ff4d914df78a9dc52c6054b",
+  "exit_code": 0,
+  "error": null
+}

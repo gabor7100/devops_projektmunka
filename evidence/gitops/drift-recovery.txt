@@ -1,0 +1,52 @@
+Kiindulo allapot:
+NAME           READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS   IMAGES                                                     SELECTOR
+turanyom-web   1/1     1            1           172m   web          turanyom:v0.1.0-e21e06a9534140a5383a454014481c0b3c0fcf7e   app.kubernetes.io/component=web,app.kubernetes.io/instance=turanyom
+Kontrollalt elteres: replicas=2
+deployment.apps/turanyom-web scaled
+probalkozas=1 replicas=1 sync=Synced
+NAME           READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS   IMAGES                                                     SELECTOR
+turanyom-web   1/1     1            1           173m   web          turanyom:v0.1.0-e21e06a9534140a5383a454014481c0b3c0fcf7e   app.kubernetes.io/component=web,app.kubernetes.io/instance=turanyom
+NAME                       SYNC STATUS   HEALTH STATUS
+turanyom-production-like   Synced        Healthy
+turanyom-staging           Synced        Healthy
++ git rev-parse HEAD
++ git diff -- deploy scripts/k8s.py scripts/install_tools.py
+warning: CRLF will be replaced by LF in deploy/gitops/applications.yaml.
+The file will have its original line endings in your working directory
++ docker info --format '{{.ID}}'
++ docker inspect turanyom-devops-control-plane --format '{{.Id}}'
++ '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/bin/kubectl' --kubeconfig '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/k8s/kubeconfig' --context kind-turanyom-devops -n turanyom-staging rollout status deployment/turanyom-web --timeout=180s
+deployment "turanyom-web" successfully rolled out
++ '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/bin/kubectl' --kubeconfig '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/k8s/kubeconfig' --context kind-turanyom-devops -n turanyom-staging rollout status deployment/turanyom-worker --timeout=180s
+deployment "turanyom-worker" successfully rolled out
++ docker exec turanyom-devops-control-plane crictl inspecti turanyom:v0.1.0-e21e06a9534140a5383a454014481c0b3c0fcf7e
++ '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/bin/kubectl' --kubeconfig '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/k8s/kubeconfig' --context kind-turanyom-devops -n turanyom-staging get pods -o json
++ '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/bin/kubectl' --kubeconfig '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/k8s/kubeconfig' --context kind-turanyom-devops -n turanyom-staging get deployment turanyom-web -o json
++ '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/bin/kubectl' --kubeconfig '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/k8s/kubeconfig' --context kind-turanyom-devops -n turanyom-staging get deployment turanyom-worker -o json
++ '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/bin/kubectl' --kubeconfig '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/k8s/kubeconfig' --context kind-turanyom-devops -n turanyom-staging get services -o json
++ '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/bin/kubectl' --kubeconfig '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/k8s/kubeconfig' --context kind-turanyom-devops -n turanyom-staging get statefulset turanyom-db -o json
++ '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/bin/kubectl' --kubeconfig '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/k8s/kubeconfig' --context kind-turanyom-devops -n turanyom-staging get endpointslices -o json
++ '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/bin/kubectl' --kubeconfig '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/k8s/kubeconfig' --context kind-turanyom-devops -n turanyom-staging get pvc data-turanyom-db-0 -o json
++ '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/bin/kubectl' --kubeconfig '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/k8s/kubeconfig' --context kind-turanyom-devops -n turanyom-staging exec deployment/turanyom-worker -- python -c 'import json,sys,urllib.request,urllib.error
+try:
+    response=urllib.request.urlopen('"'"'http://turanyom-web:8080'"'"'+sys.argv[1],timeout=5)
+    print(json.dumps({'"'"'status'"'"':response.status,'"'"'body'"'"':json.load(response)}))
+except urllib.error.HTTPError as error:
+    print(json.dumps({'"'"'status'"'"':error.code}))
+' /healthz
+Defaulted container "worker" out of: worker, wait-for-database (init)
++ '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/bin/kubectl' --kubeconfig '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/k8s/kubeconfig' --context kind-turanyom-devops -n turanyom-staging exec deployment/turanyom-worker -- python scripts/smoke.py --base http://turanyom-web:8080
+Defaulted container "worker" out of: worker, wait-for-database (init)
+{"check": "tura.gpx", "status": "PASS", "job_id": "2143c378-7293-4c7f-b868-f9567f2430c4", "result": {"distance_km": 1.208, "elevation_complete": true, "elevation_gain_m": 50.0, "elevation_loss_m": 50.0, "elevation_points": 6, "max_elevation_m": 350.0, "min_elevation_m": 300.0, "name": "Mintatúra – erdei kör", "point_count": 6, "segment_count": 1, "source": "track", "warnings": ["A szintadat nyers GPS-adatok összege; a mérési zaj miatt eltérhet más alkalmazásoktól."]}, "error": null}
+{"check": "hibas.gpx", "status": "PASS", "job_id": "7a160496-e98e-465c-ba7c-683ab0fe791a", "result": null, "error": "A koordináta a megengedett tartományon kívül esik."}
+PASS HTTP feltoltes, hatterfeldolgozas, letoltes es hibas fajl kezelese
++ '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/bin/kubectl' --kubeconfig '/mnt/c/Users/egabo/Desktop/Egyetemre/MSC/I.félév/felhő és devops alapok/gyakorlat/Projektmunka/.local/k8s/kubeconfig' --context kind-turanyom-devops -n turanyom-staging exec deployment/turanyom-worker -- python -c 'import json,sys,urllib.request,urllib.error
+try:
+    response=urllib.request.urlopen('"'"'http://turanyom-web:8080'"'"'+sys.argv[1],timeout=5)
+    print(json.dumps({'"'"'status'"'"':response.status,'"'"'body'"'"':json.load(response)}))
+except urllib.error.HTTPError as error:
+    print(json.dumps({'"'"'status'"'"':error.code}))
+' /api/tracks/70e725c1-b245-4803-95c1-28918f096004
+Defaulted container "worker" out of: worker, wait-for-database (init)
+PASS staging : image azonossag, Service, GPX, tartos adat
+Evidence: evidence/k8s/20261205T204206747282Z-verify

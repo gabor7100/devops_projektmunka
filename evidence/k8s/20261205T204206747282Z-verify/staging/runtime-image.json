@@ -1,0 +1,15 @@
+{
+  "id": "sha256:b7b2e7a8d6049141ec4a2a335c425cd1bd86648c95a45017ec8c35f1123f2bf9",
+  "pinned": false,
+  "repoDigests": [
+    "docker.io/library/import-2026-12-05@sha256:236d391fb0ff4d237eeff8411363c3ad851292d14dec6b7b270d3d64c3a1ce6e"
+  ],
+  "repoTags": [
+    "docker.io/library/turanyom:v0.1.0-e21e06a9534140a5383a454014481c0b3c0fcf7e"
+  ],
+  "size": "80610061",
+  "uid": {
+    "value": "10001"
+  },
+  "username": ""
+}

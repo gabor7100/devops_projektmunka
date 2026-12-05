@@ -1,0 +1,124 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "addressType": "IPv4",
+      "apiVersion": "discovery.k8s.io/v1",
+      "endpoints": [
+        {
+          "addresses": [
+            "10.244.0.8"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "hostname": "turanyom-db-0",
+          "nodeName": "turanyom-devops-control-plane",
+          "targetRef": {
+            "kind": "Pod",
+            "name": "turanyom-db-0",
+            "namespace": "turanyom-staging",
+            "uid": "c49b2cb6-8a0f-4322-92c5-cb0a1f495550"
+          }
+        }
+      ],
+      "kind": "EndpointSlice",
+      "metadata": {
+        "annotations": {
+          "endpoints.kubernetes.io/last-change-trigger-time": "2026-12-05T17:49:24Z"
+        },
+        "creationTimestamp": "2026-12-05T17:49:05Z",
+        "generateName": "turanyom-db-",
+        "generation": 3,
+        "labels": {
+          "app.kubernetes.io/managed-by": "Helm",
+          "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+          "kubernetes.io/service-name": "turanyom-db",
+          "service.kubernetes.io/headless": ""
+        },
+        "name": "turanyom-db-jkfw5",
+        "namespace": "turanyom-staging",
+        "ownerReferences": [
+          {
+            "apiVersion": "v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Service",
+            "name": "turanyom-db",
+            "uid": "8a98970e-296b-429e-a899-2639f43eaa86"
+          }
+        ],
+        "resourceVersion": "597",
+        "uid": "8d5dd9ef-7251-48b8-bad4-8e7d21b1e36c"
+      },
+      "ports": [
+        {
+          "name": "postgres",
+          "port": 5432,
+          "protocol": "TCP"
+        }
+      ]
+    },
+    {
+      "addressType": "IPv4",
+      "apiVersion": "discovery.k8s.io/v1",
+      "endpoints": [
+        {
+          "addresses": [
+            "10.244.0.19"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "nodeName": "turanyom-devops-control-plane",
+          "targetRef": {
+            "kind": "Pod",
+            "name": "turanyom-web-6cd5cfddc4-q8gt8",
+            "namespace": "turanyom-staging",
+            "uid": "73c1ced7-fd94-4dc1-8410-c698d23efa82"
+          }
+        }
+      ],
+      "kind": "EndpointSlice",
+      "metadata": {
+        "creationTimestamp": "2026-12-05T17:49:05Z",
+        "generateName": "turanyom-web-",
+        "generation": 13,
+        "labels": {
+          "app.kubernetes.io/managed-by": "Helm",
+          "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+          "kubernetes.io/service-name": "turanyom-web"
+        },
+        "name": "turanyom-web-fpkws",
+        "namespace": "turanyom-staging",
+        "ownerReferences": [
+          {
+            "apiVersion": "v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Service",
+            "name": "turanyom-web",
+            "uid": "36cfdec2-9196-4fa8-b768-308c6cbafe6e"
+          }
+        ],
+        "resourceVersion": "15022",
+        "uid": "99a313f6-1d11-4ead-a6d8-994639cb0c06"
+      },
+      "ports": [
+        {
+          "name": "http",
+          "port": 8080,
+          "protocol": "TCP"
+        }
+      ]
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

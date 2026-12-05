@@ -1,0 +1,107 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "annotations": {
+          "argocd.argoproj.io/tracking-id": "turanyom-staging:/Service:turanyom-staging/turanyom-db",
+          "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"annotations\":{\"argocd.argoproj.io/tracking-id\":\"turanyom-staging:/Service:turanyom-staging/turanyom-db\"},\"name\":\"turanyom-db\",\"namespace\":\"turanyom-staging\"},\"spec\":{\"clusterIP\":\"None\",\"ports\":[{\"name\":\"postgres\",\"port\":5432,\"targetPort\":5432}],\"selector\":{\"app.kubernetes.io/component\":\"db\",\"app.kubernetes.io/instance\":\"turanyom\"}}}\n",
+          "meta.helm.sh/release-name": "turanyom",
+          "meta.helm.sh/release-namespace": "turanyom-staging"
+        },
+        "creationTimestamp": "2026-12-05T17:49:05Z",
+        "labels": {
+          "app.kubernetes.io/managed-by": "Helm"
+        },
+        "name": "turanyom-db",
+        "namespace": "turanyom-staging",
+        "resourceVersion": "14632",
+        "uid": "8a98970e-296b-429e-a899-2639f43eaa86"
+      },
+      "spec": {
+        "clusterIP": "None",
+        "clusterIPs": [
+          "None"
+        ],
+        "internalTrafficPolicy": "Cluster",
+        "ipFamilies": [
+          "IPv4"
+        ],
+        "ipFamilyPolicy": "SingleStack",
+        "ports": [
+          {
+            "name": "postgres",
+            "port": 5432,
+            "protocol": "TCP",
+            "targetPort": 5432
+          }
+        ],
+        "selector": {
+          "app.kubernetes.io/component": "db",
+          "app.kubernetes.io/instance": "turanyom"
+        },
+        "sessionAffinity": "None",
+        "type": "ClusterIP"
+      },
+      "status": {
+        "loadBalancer": {}
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "annotations": {
+          "argocd.argoproj.io/tracking-id": "turanyom-staging:/Service:turanyom-staging/turanyom-web",
+          "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"annotations\":{\"argocd.argoproj.io/tracking-id\":\"turanyom-staging:/Service:turanyom-staging/turanyom-web\"},\"name\":\"turanyom-web\",\"namespace\":\"turanyom-staging\"},\"spec\":{\"ports\":[{\"name\":\"http\",\"nodePort\":30086,\"port\":8080,\"targetPort\":\"http\"}],\"selector\":{\"app.kubernetes.io/component\":\"web\",\"app.kubernetes.io/instance\":\"turanyom\"},\"type\":\"NodePort\"}}\n",
+          "meta.helm.sh/release-name": "turanyom",
+          "meta.helm.sh/release-namespace": "turanyom-staging"
+        },
+        "creationTimestamp": "2026-12-05T17:49:05Z",
+        "labels": {
+          "app.kubernetes.io/managed-by": "Helm"
+        },
+        "name": "turanyom-web",
+        "namespace": "turanyom-staging",
+        "resourceVersion": "14633",
+        "uid": "36cfdec2-9196-4fa8-b768-308c6cbafe6e"
+      },
+      "spec": {
+        "clusterIP": "10.96.96.227",
+        "clusterIPs": [
+          "10.96.96.227"
+        ],
+        "externalTrafficPolicy": "Cluster",
+        "internalTrafficPolicy": "Cluster",
+        "ipFamilies": [
+          "IPv4"
+        ],
+        "ipFamilyPolicy": "SingleStack",
+        "ports": [
+          {
+            "name": "http",
+            "nodePort": 30086,
+            "port": 8080,
+            "protocol": "TCP",
+            "targetPort": "http"
+          }
+        ],
+        "selector": {
+          "app.kubernetes.io/component": "web",
+          "app.kubernetes.io/instance": "turanyom"
+        },
+        "sessionAffinity": "None",
+        "type": "NodePort"
+      },
+      "status": {
+        "loadBalancer": {}
+      }
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}
