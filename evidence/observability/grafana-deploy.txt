@@ -1,0 +1,10 @@
+deployment.apps/grafana condition met
+NAME               SYNC     HEALTH
+turanyom-grafana   Synced   Healthy
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/grafana-5dddd9f7d7-br2s6      1/1     Running   0          49s
+pod/prometheus-749b7d789d-pkl8j   1/1     Running   0          58m
+
+NAME                 TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/grafana      ClusterIP   10.96.195.224   <none>        3000/TCP   50s
+service/prometheus   ClusterIP   10.96.177.38    <none>        9090/TCP   80m
