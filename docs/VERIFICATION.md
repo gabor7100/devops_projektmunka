@@ -1,38 +1,50 @@
-# Az induló csomag ellenőrzése
+# Ellenőrzési jegyzőkönyv
 
-Ezek az AI-asszisztens fejlesztési környezetében elvégzett ellenőrzések.
-Nem helyettesítik a hallgató saját WSL/Docker-próbáját és a későbbi
-GitHub Actions futási hivatkozásokat.
+Az ellenőrzések a helyi WSL/Docker környezetben, a `turanyom-devops` kind
+klaszteren és a GitHub Actions futásokban történtek. A részletes parancsok
+kimenetei az `evidence/` alatt vannak.
 
-| Ellenőrzés | Tényleges eredmény | Bizonyíték / korlát |
+## Eredmények
+
+| Terület | Eredmény | Bizonyíték |
 |---|---|---|
-| `python -m pytest -v` | **27 passed, 7 skipped**, exit 0 | `evidence/starter-validation/pytest.txt` |
-| `python -m pip check` | No broken requirements found, exit 0 | `evidence/starter-validation/pip-check.txt` |
-| GPX mintafájl számítása | 1,208 km, 6 pont, +50 m / −50 m | a minta szintadatait unit teszt ellenőrzi |
-| Compose és workflow YAML | sikeres szintaktikai beolvasás | nem Docker-/Actions-futtatás |
-| PostgreSQL-integráció | **nem futott** | nincs beállított tesztadatbázis; a környezet tiltja a szerver socketjének létrehozását |
-| Docker build és Compose | **nem futott** | ebben a környezetben nincs Docker |
-| Élő HTTP smoke és worker-kiesés | **nem futott** | a felhasználó Docker-környezetében és CI-ben ellenőrizendő |
-| GitHub Actions | **nem futott** | még nincs létrehozva/pusholva a projekt repója |
+| Build és függőségek | Az image buildje sikeres, a csomagellenőrzés nem talált hibás függőséget. | `evidence/releases/` |
+| Release-ellenőrzés | A javított image automatikus kapuja PASS_AUTOMATED eredményt adott, 53 SBOM-komponenssel és 0 blokkoló lelettel. | `evidence/releases/` |
+| GitHub Actions | A beadási változtatásokhoz tartozó workflow-k zölden lefutottak. | GitHub Actions, `evidence/ci/` |
+| Kubernetes | A staging és production-like környezet ugyanazt az image-et használta; mindkettőn lefutott a GPX smoke próba. Az adatbázisok külön környezetben maradtak. | `evidence/k8s/` |
+| GitOps | Az Argo CD alkalmazások szinkronizált és egészséges állapotba kerültek. A staging replikaszámának kézi módosítását az automatikus szinkron visszaállította. | `evidence/gitops/drift-recovery.txt` |
+| Megfigyelhetőség | Mind a négy web/worker célpont `up=1` állapotban volt. A mintaterhelés után az elérhetőségi lekérdezés mindkét környezetre 1-et, a worker p95 mérés 0,048 másodpercet adott. | `evidence/observability/` |
+| Adatmegőrzés és helyreállás | A staging DB pod újraindult, egy korábbi feldolgozott GPX rekord visszakereshető maradt, majd új smoke próba is sikerült. | `evidence/recovery/` |
 
-A futtatási idő és környezet: `evidence/starter-validation/environment.json`.
-Az ellenőrzéshez használt extra fejlesztői csomagok nem részei az alkalmazásimage-nek.
+## Helyi tesztparancsok
 
-## Mit fed le a 27 sikeres teszt?
+Compose-környezet indítása és üzleti smoke próba:
 
-- Ismert gömbi távolság, szakaszhatárok, emelkedés és csökkenés.
-- Hiányzó magasságadat, GPX 1.0/1.1 route, track/route kettős számlálás elkerülése.
-- Hibás/hiányzó koordináta, túl nagy bemenet, pontkorlát, nem véges számok.
-- DTD és XML-entitás tiltása.
-- HTTP feltöltési korlát, aszinkron 202-es válasz, tisztított fájlnév,
-  HTML-escape és az adatbázistól független liveness.
+```bash
+docker compose up --build -d --wait --wait-timeout 120
+docker compose exec -T web python scripts/smoke.py \
+  --base http://127.0.0.1:8080
+```
 
-A webes unit tesztek az adatbázishívást szükség szerint helyettesítik;
-ezért ezek nem bizonyítják a PostgreSQL tranzakciók és a worker együttműködését.
+Unit tesztek:
 
-## Következő saját ellenőrzés
+```bash
+python3 -m pip install -r requirements-dev.txt
+python3 -m pytest -m 'not integration' -v
+```
 
-A README alapján indítsd a Compose-környezetet, futtasd a `scripts/smoke.py`
-ellenőrzést a webkonténerben, és próbáld ki a leállított workerrel történő
-feltöltést. Az eredményeket az `evidence/local/` alatt őrizd meg. A végleges
-jelentésbe az ellenőrzött saját futás parancsa, kilépési kódja és commitja kerüljön.
+A GitHub Actions futtatja a PostgreSQL-integrációs és Compose-alapú
+ellenőrzéseket is. A `python3 scripts/k8s.py import` parancshoz a release
+workflow által előállított és a `.local/release-input/0.1.0/` alá
+kicsomagolt release-csomag szükséges. A csomag importálása után a
+`python3 scripts/k8s.py deploy staging`, majd a
+`python3 scripts/k8s.py deploy production-like` parancs telepíti a két
+környezetet. A `.local/` tartalmát a repository nem tárolja.
+
+## Korlátok
+
+A staging DB pod újraindítása adatmegőrzési és pod-helyreállási próba volt,
+nem adatbázis-backup visszaállítása. A Prometheus értékek rövid,
+mintaterheléses laborfutásból származnak; nem hosszú távú SLO-mérések.
+Éles felhőkörnyezetben vagy valós felhasználói terhelés mellett nem történt
+ellenőrzés.
