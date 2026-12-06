@@ -1,0 +1,8 @@
+pod "turanyom-db-0" deleted from turanyom-staging namespace
+Waiting for 1 pods to be ready...
+partitioned roll out complete: 1 new pods have been updated...
+NAME            READY   STATUS    RESTARTS   AGE
+turanyom-db-0   1/1     Running   0          2s
+Defaulted container "worker" out of: worker, wait-for-database (init)
+{"created_at":"2026-12-06T10:22:27.914109+00:00","error":null,"filename":"tura.gpx","finished_at":"2026-12-06T10:22:28.274539+00:00","id":"44156f04-deda-4fb1-851d-8f07917a82c8","result":{"distance_km":1.208,"elevation_complete":true,"elevation_gain_m":50.0,"elevation_loss_m":50.0,"elevation_points":6,"max_elevation_m":350.0,"min_elevation_m":300.0,"name":"Mintat\u00fara \u2013 erdei k\u00f6r","point_count":6,"segment_count":1,"source":"track","warnings":["A szintadat nyers GPS-adatok \u00f6sszege; a m\u00e9r\u00e9si zaj miatt elt\u00e9rhet m\u00e1s alkalmaz\u00e1sokt\u00f3l."]},"sha256":"d5a66ca3ceeeb0cde139847e6d3a894ce3b3c6409a39d3ad7fc6bd5e69c1482e","status":"done"}
+

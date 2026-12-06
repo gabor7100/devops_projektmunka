@@ -1,0 +1,10 @@
+NAME                           READY   AGE   CONTAINERS   IMAGES
+statefulset.apps/turanyom-db   1/1     16h   db           postgres@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
+
+NAME                                   READY   STATUS    RESTARTS      AGE   IP            NODE                            NOMINATED NODE   READINESS GATES
+pod/turanyom-db-0                      1/1     Running   1 (16m ago)   16h   10.244.0.15   turanyom-devops-control-plane   <none>           <none>
+pod/turanyom-web-6cd5cfddc4-q8gt8      1/1     Running   1 (16m ago)   14h   10.244.0.18   turanyom-devops-control-plane   <none>           <none>
+pod/turanyom-worker-5c584fdbf4-t6nr2   1/1     Running   1 (16m ago)   14h   10.244.0.20   turanyom-devops-control-plane   <none>           <none>
+
+NAME                                       STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+persistentvolumeclaim/data-turanyom-db-0   Bound    pvc-fbee83ea-7086-42b6-a06a-08ea44767e93   1Gi        RWO            standard       <unset>                 16h   Filesystem
