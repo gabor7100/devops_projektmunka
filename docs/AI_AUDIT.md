@@ -1,15 +1,27 @@
 # AI-használat és saját ellenőrzés
 
-Az első kódváz és dokumentáció AI-segítséggel készült. A csomag nem állítja,
-hogy a hallgató már elvégezte a benne leírt ellenőrzéseket.
+AI-t nemcsak kódváz és dokumentáció készítéséhez használtam, hanem a
+technológiai döntések átgondolásához és a hibakereséshez is. Az AI javaslatokat
+és alternatívákat adott, viszont a végső választásokat én hoztam meg a projekt
+mérete, a kurzuskövetelmények és a saját futtatási eredmények alapján.
 
-**Javaslat:** a GPX különálló szakaszai közötti hézag ne növelje az össztávot.
-**Indok:** a szakaszhatár megszakadt nyomvonalat is jelölhet; a hézag összekötése
-nem bizonyítottan megtett út. **Elkészített ellenőrzés:** a
-`test_multiple_segments_are_not_bridged` teszt két, az Egyenlítőn egyenként
-1 fokos szakaszt vizsgál, nagy hézaggal. A várt össztáv kb. 222,390 km,
-nem a hézaggal megnövelt érték.
+Például a feladatok tárolásához felmerült külön üzenetsor használata is. A
+PostgreSQL mellett döntöttem, mert a GPX-fájl és a feladatállapot már eleve
+ott van, így egy kis laborprojekthez nem kell még egy szolgáltatást
+üzemeltetni. A worker zárolt adatbázissorokkal veszi fel a feladatokat és a
+Compose-, integrációs és Kubernetes-próbák igazolták, hogy a folyamat működik.
 
-Saját ellenőrzésként ezt a tesztet futtasd le, nézd át a bemenetét, majd
-rögzítsd a parancsot, kimenetet és commitot az `evidence/local/` alatt.
-A végleges jelentésbe csak a ténylegesen végrehajtott saját próbát írd be.
+Egy konkrét algoritmikus javaslat az volt, hogy a GPX különálló szakaszai
+közötti hézag ne növelje az össztávot. Ezt elfogadtam, mert a szakaszhatár
+megszakított útvonalat jelezhet. A `test_multiple_segments_are_not_bridged`
+teszt két, az Egyenlítőn egyenként egy fokos szakaszt vizsgál nagy hézaggal:
+az elvárt össztáv körülbelül 222,390 km, a hézag hozzáadása nélkül. A teszt
+a GitHub Actions futásban is sikeres volt.
+
+AI-javaslatokat nem vettem át automatikusan. Például a Grafana első
+telepítésénél a dashboard fájlok provisioning útvonalát és a podok
+újraindulását a Kubernetes állapotával, eseményeivel és a konténerben
+elérhető fájlokkal ellenőriztem. A végleges beállítás után a deployment
+stabil lett, a dashboard megjelent, és a Grafana-ellenőrzések is zöldek
+lettek. A projektben felhasznált AI-javaslatokat a saját tesztek,
+CI-futások és klaszterpróbák alapján fogadtam el vagy módosítottam.
